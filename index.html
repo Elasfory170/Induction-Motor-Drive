@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- =========================
+       META
+  ========================== -->
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Drive System</title>
+
+    <!-- =========================
+       STYLE
+  ========================== -->
+
+    <style>
+      /* ==========================================
+       ROOT VARIABLES
+    ========================================== */
+
+      :root {
+        --bg-1: #020617;
+        --bg-2: #0f172a;
+
+        --blue: #3b82f6;
+        --cyan: #06b6d4;
+
+        --white: #f8fafc;
+
+        --panel-bg: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+
+        --panel-border: rgba(255, 255, 255, 0.08);
+      }
+
+      /* ==========================================
+       RESET
+    ========================================== */
+
+      * {
+        margin: 0;
+        padding: 0;
+
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 16px;
+      }
+
+      html,
+      body {
+        background: #020617;
+      }
+
+      body {
+        width: 100%;
+        min-height: 100vh;
+
+        overflow: hidden;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+
+        font-family: Arial, Helvetica, sans-serif;
+
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(59, 130, 246, 0.15),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(6, 182, 212, 0.12),
+            transparent 25%
+          ),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+
+        color: var(--white);
+      }
+
+      /* ==========================================
+       BACKGROUND GRID
+    ========================================== */
+
+      body::before {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+
+        background-size: 55px 55px;
+
+        transform: perspective(900px) rotateX(70deg);
+
+        opacity: 0.18;
+
+        animation: gridMove 12s linear infinite;
+      }
+
+      @keyframes gridMove {
+        from {
+          transform: perspective(900px) rotateX(70deg) translateY(0px);
+        }
+
+        to {
+          transform: perspective(900px) rotateX(70deg) translateY(55px);
+        }
+      }
+
+      /* ==========================================
+       GLOW ORBS
+    ========================================== */
+
+      .orb {
+        position: absolute;
+
+        border-radius: 50%;
+
+        filter: blur(100px);
+
+        opacity: 0.32;
+
+        animation: floatOrb 10s ease-in-out infinite;
+      }
+
+      .orb-left {
+        width: clamp(220px, 28vw, 360px);
+        height: clamp(220px, 28vw, 360px);
+
+        background: #2563eb;
+
+        top: -120px;
+        left: -120px;
+      }
+
+      .orb-right {
+        width: clamp(220px, 25vw, 320px);
+        height: clamp(220px, 25vw, 320px);
+
+        background: #06b6d4;
+
+        bottom: -120px;
+        right: -120px;
+
+        animation-delay: 2s;
+      }
+
+      @keyframes floatOrb {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+
+        50% {
+          transform: translateY(25px);
+        }
+      }
+
+      /* ==========================================
+       MAIN PANEL
+    ========================================== */
+
+      .panel {
+        position: relative;
+        z-index: 5;
+
+        width: min(92%, 760px);
+
+        padding: clamp(40px, 5vw, 70px) clamp(20px, 4vw, 55px);
+
+        border-radius: clamp(24px, 3vw, 34px);
+
+        background: var(--panel-bg);
+
+        border: 1px solid var(--panel-border);
+
+        backdrop-filter: blur(18px);
+
+        overflow: hidden;
+
+        box-shadow:
+          0 0 50px rgba(0, 0, 0, 0.45),
+          0 0 35px rgba(59, 130, 246, 0.15),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+
+        animation: panelEnter 1.4s ease;
+      }
+
+      @keyframes panelEnter {
+        from {
+          opacity: 0;
+
+          transform: translateY(40px) scale(0.96);
+        }
+
+        to {
+          opacity: 1;
+
+          transform: translateY(0px) scale(1);
+        }
+      }
+
+      /* ==========================================
+       PANEL SHINE
+    ========================================== */
+
+      .panel::before {
+        content: "";
+
+        position: absolute;
+
+        width: 220%;
+        height: 220%;
+
+        top: -60%;
+        left: -60%;
+
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.04),
+          transparent
+        );
+
+        transform: rotate(25deg);
+
+        animation: shineMove 8s linear infinite;
+      }
+
+      @keyframes shineMove {
+        from {
+          transform: translateX(-100%) rotate(25deg);
+        }
+
+        to {
+          transform: translateX(100%) rotate(25deg);
+        }
+      }
+
+      /* ==========================================
+       LOGO CIRCLE
+    ========================================== */
+
+      .circle {
+        width: clamp(95px, 18vw, 150px);
+        height: clamp(95px, 18vw, 150px);
+
+        margin-inline: auto;
+        margin-bottom: clamp(25px, 4vw, 40px);
+
+        border-radius: 50%;
+
+        position: relative;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.18),
+          rgba(6, 182, 212, 0.05)
+        );
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        box-shadow:
+          0 0 30px rgba(59, 130, 246, 0.18),
+          inset 0 0 18px rgba(255, 255, 255, 0.03);
+      }
+
+      .circle::before {
+        content: "";
+
+        position: absolute;
+
+        inset: -12px;
+
+        border-radius: 50%;
+
+        border-top: 2px solid #3b82f6;
+
+        border-bottom: 2px solid #06b6d4;
+
+        border-left: 2px solid transparent;
+
+        border-right: 2px solid transparent;
+
+        animation: rotateCircle 3s linear infinite;
+      }
+
+      .circle::after {
+        content: "";
+
+        position: absolute;
+
+        inset: -28px;
+
+        border-radius: 50%;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+        animation: rotateCircleReverse 6s linear infinite;
+      }
+
+      @keyframes rotateCircle {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes rotateCircleReverse {
+        from {
+          transform: rotate(360deg);
+        }
+
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      /* ==========================================
+       LOGO TEXT
+    ========================================== */
+
+      .core {
+        font-size: clamp(1.2rem, 4vw, 2rem);
+
+        font-weight: 900;
+
+        letter-spacing: 4px;
+
+        text-shadow: 0 0 15px rgba(59, 130, 246, 0.55);
+      }
+
+      /* ==========================================
+       TITLE
+    ========================================== */
+
+      h1 {
+        text-align: center;
+
+        font-size: clamp(1.7rem, 6vw, 4rem);
+
+        font-weight: 900;
+
+        text-transform: uppercase;
+
+        letter-spacing: clamp(4px, 1vw, 12px);
+
+        margin-bottom: clamp(28px, 4vw, 40px);
+
+        text-shadow:
+          0 0 15px rgba(59, 130, 246, 0.25),
+          0 0 40px rgba(59, 130, 246, 0.18);
+
+        animation: titleAnimation 1.6s ease;
+      }
+
+      @keyframes titleAnimation {
+        from {
+          opacity: 0;
+
+          transform: translateY(20px);
+
+          letter-spacing: 22px;
+        }
+
+        to {
+          opacity: 1;
+
+          transform: translateY(0px);
+        }
+      }
+
+      /* ==========================================
+       LOADER
+    ========================================== */
+
+      .loader {
+        width: min(100%, 430px);
+
+        height: clamp(6px, 1vw, 8px);
+
+        margin-inline: auto;
+
+        border-radius: 20px;
+
+        overflow: hidden;
+
+        background: rgba(255, 255, 255, 0.05);
+
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .loader-fill {
+        width: 0%;
+
+        height: 100%;
+
+        border-radius: 20px;
+
+        background: linear-gradient(90deg, #2563eb, #06b6d4, #60a5fa);
+
+        box-shadow:
+          0 0 20px rgba(59, 130, 246, 0.45),
+          0 0 40px rgba(6, 182, 212, 0.18);
+
+        animation: loading 5s linear forwards;
+      }
+
+      @keyframes loading {
+        from {
+          width: 0%;
+        }
+
+        to {
+          width: 100%;
+        }
+      }
+
+      /* ==========================================
+       LOADING DOTS
+    ========================================== */
+
+      .dots {
+        display: flex;
+
+        justify-content: center;
+
+        gap: 10px;
+
+        margin-top: clamp(18px, 3vw, 28px);
+      }
+
+      .dot {
+        width: clamp(6px, 1vw, 8px);
+        height: clamp(6px, 1vw, 8px);
+
+        border-radius: 50%;
+
+        background: #60a5fa;
+
+        animation: pulse 1.5s infinite;
+      }
+
+      .dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+
+          opacity: 0.35;
+        }
+
+        50% {
+          transform: scale(1.8);
+
+          opacity: 1;
+        }
+      }
+
+      /* ==========================================
+       PAGE TRANSITION
+    ========================================== */
+
+      .transition {
+        position: fixed;
+
+        inset: 0;
+
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.12), #020617);
+
+        opacity: 0;
+
+        pointer-events: none;
+
+        z-index: 100;
+      }
+
+      .transition.active {
+        animation: transitionIn 1s forwards;
+      }
+
+      @keyframes transitionIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+
+          transform: scale(1.08);
+        }
+      }
+
+      /* ==========================================
+       MOBILE OPTIMIZATION
+    ========================================== */
+
+      @media (max-width: 768px) {
+        body {
+          padding: 18px;
+        }
+
+        .panel {
+          width: 100%;
+        }
+
+        .circle::after {
+          inset: -20px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body::before {
+          background-size: 40px 40px;
+        }
+
+        .orb {
+          filter: blur(70px);
+        }
+
+        .circle::before {
+          inset: -9px;
+        }
+
+        .circle::after {
+          inset: -16px;
+        }
+      }
+
+      /* ==========================================
+       SMALL HEIGHT DEVICES
+    ========================================== */
+
+      @media (max-height: 650px) {
+        .panel {
+          padding-top: 30px;
+          padding-bottom: 30px;
+        }
+
+        h1 {
+          margin-bottom: 24px;
+        }
+
+        .circle {
+          margin-bottom: 24px;
+        }
+
+        .dots {
+          margin-top: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ======================================
+       BACKGROUND GLOWS
+  ======================================= -->
+
+    <div class="orb orb-left"></div>
+
+    <div class="orb orb-right"></div>
+
+    <!-- ======================================
+       PAGE TRANSITION
+  ======================================= -->
+
+    <div class="transition" id="transition"></div>
+
+    <!-- ======================================
+       MAIN PANEL
+  ======================================= -->
+
+    <main class="panel">
+      <!-- LOGO -->
+
+      <div class="circle">
+        <div class="core">INIT</div>
+      </div>
+
+      <!-- TITLE -->
+
+      <h1>DRIVE SYSTEM</h1>
+
+      <!-- LOADER -->
+
+      <div class="loader">
+        <div class="loader-fill"></div>
+      </div>
+
+      <!-- DOTS -->
+
+      <div class="dots">
+        <div class="dot"></div>
+
+        <div class="dot"></div>
+
+        <div class="dot"></div>
+      </div>
+    </main>
+
+    <!-- ======================================
+       SCRIPT
+  ======================================= -->
+
+    <script>
+      /* ===============================
+       PAGE TRANSITION EFFECT
+    =============================== */
+
+      setTimeout(() => {
+        document.getElementById("transition").classList.add("active");
+      }, 4300);
+
+      /* ===============================
+       REDIRECT
+    =============================== */
+
+      setTimeout(() => {
+        window.location.href = "home.html";
+      }, 5200);
+    </script>
+  </body>
+</html>

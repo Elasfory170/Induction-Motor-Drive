@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drive Dashboard</title>
+
+    <style>
+      /* ======================================
+         ROOT
+      ====================================== */
+      :root {
+        --bg1: #020617;
+        --bg2: #0f172a;
+        --blue: #2563eb;
+        --cyan: #06b6d4;
+        --purple: #8b5cf6;
+        --orange: #fb923c;
+        --red: #ef4444;
+        --white: #f8fafc;
+        --soft: #94a3b8;
+      }
+
+      /* ======================================
+         RESET
+      ====================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background: #020617;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(37, 99, 235, 0.14),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(6, 182, 212, 0.12),
+            transparent 25%
+          ),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+        color: var(--white);
+        padding: 40px 24px;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 55px 55px;
+        transform: perspective(900px) rotateX(70deg);
+        opacity: 0.16;
+        animation: gridMove 12s linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes gridMove {
+        from {
+          transform: perspective(900px) rotateX(70deg) translateY(0px);
+        }
+        to {
+          transform: perspective(900px) rotateX(70deg) translateY(55px);
+        }
+      }
+
+      /* ======================================
+         ENTRANCE ANIMATIONS
+      ====================================== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header {
+        animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+      .grid .card {
+        opacity: 0;
+        animation: fadeInUp 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+      .grid .card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .grid .card:nth-child(2) {
+        animation-delay: 0.16s;
+      }
+      .grid .card:nth-child(3) {
+        animation-delay: 0.22s;
+      }
+      .grid .card:nth-child(4) {
+        animation-delay: 0.28s;
+      }
+      .grid .card:nth-child(5) {
+        animation-delay: 0.34s;
+      }
+      .grid .card:nth-child(6) {
+        animation-delay: 0.4s;
+      }
+      .grid .card:nth-child(7) {
+        animation-delay: 0.46s;
+      }
+      .grid .card:nth-child(8) {
+        animation-delay: 0.52s;
+      }
+      .grid .card:nth-child(9) {
+        animation-delay: 0.58s;
+      }
+
+      .status-bar {
+        opacity: 0;
+        animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        animation-delay: 0.7s;
+      }
+
+      /* ======================================
+         ORBS
+      ====================================== */
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.25;
+        pointer-events: none;
+      }
+
+      .orb1 {
+        width: 320px;
+        height: 320px;
+        background: #2563eb;
+        top: -120px;
+        left: -120px;
+      }
+
+      .orb2 {
+        width: 280px;
+        height: 280px;
+        background: #06b6d4;
+        bottom: -120px;
+        right: -120px;
+      }
+
+      /* ======================================
+         HEADER
+      ====================================== */
+      .header {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+        z-index: 5;
+      }
+
+      .header h1 {
+        font-size: clamp(2.2rem, 6vw, 4.5rem);
+        font-weight: 900;
+        letter-spacing: 8px;
+        margin-bottom: 14px;
+        text-transform: uppercase;
+        text-shadow: 0 0 30px rgba(37, 99, 235, 0.25);
+      }
+
+      .header p {
+        color: var(--soft);
+        letter-spacing: 1px;
+      }
+
+      /* ======================================
+         GRID
+      ====================================== */
+      .grid {
+        width: min(100%, 1200px);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(240px, 1fr));
+        gap: 24px;
+      }
+
+      /* ======================================
+         CARD
+      ====================================== */
+      .card {
+        position: relative;
+        overflow: hidden;
+        min-height: 240px;
+        border-radius: 28px;
+        padding: 28px;
+        text-decoration: none;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px);
+        transition:
+          transform 0.45s ease,
+          border-color 0.45s ease,
+          box-shadow 0.45s ease;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+        cursor: pointer;
+      }
+
+      .card:hover {
+        transform: translateY(-8px) !important;
+        border-color: rgba(37, 99, 235, 0.35);
+        box-shadow:
+          0 25px 60px rgba(0, 0, 0, 0.4),
+          0 0 30px rgba(37, 99, 235, 0.14);
+      }
+
+      .card.faults-card:hover {
+        border-color: rgba(239, 68, 68, 0.45);
+        box-shadow:
+          0 25px 60px rgba(0, 0, 0, 0.4),
+          0 0 30px rgba(239, 68, 68, 0.14);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top right,
+          rgba(37, 99, 235, 0.18),
+          transparent 35%
+        );
+        opacity: 0;
+        transition: 0.4s;
+      }
+
+      .card.faults-card::before {
+        background: radial-gradient(
+          circle at top right,
+          rgba(239, 68, 68, 0.18),
+          transparent 35%
+        );
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      /* ======================================
+         ICON
+      ====================================== */
+      .icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 22px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 35px;
+        overflow: hidden;
+      }
+
+      .icon svg {
+        width: 34px;
+        height: 34px;
+        stroke: white;
+        stroke-width: 1.8;
+        fill: none;
+      }
+
+      .blue {
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+      }
+      .cyan {
+        background: linear-gradient(135deg, #0891b2, #06b6d4);
+      }
+      .purple {
+        background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+      }
+      .orange {
+        background: linear-gradient(135deg, #ea580c, #fb923c);
+      }
+      .red {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+      }
+
+      /* ======================================
+         CONTENT
+      ====================================== */
+      .content h2 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+      }
+
+      .content p {
+        color: var(--soft);
+        line-height: 1.7;
+        font-size: 0.95rem;
+      }
+
+      /* ======================================
+         ARROW
+      ====================================== */
+      .arrow {
+        position: absolute;
+        right: 24px;
+        bottom: 18px;
+        font-size: 1.4rem;
+        opacity: 0.45;
+        transition: 0.3s;
+      }
+
+      .card:hover .arrow {
+        transform: translateX(6px);
+        opacity: 1;
+      }
+
+      /* ======================================
+         STATUS BAR
+      ====================================== */
+      .status-bar {
+        width: min(100%, 1200px);
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .status-box {
+        padding: 22px;
+        border-radius: 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+      }
+
+      .status-title {
+        color: var(--soft);
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+      }
+
+      .status-value {
+        font-size: 1.3rem;
+        font-weight: 800;
+      }
+
+      /* ======================================
+         POPUP
+      ====================================== */
+      .mode-popup {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.72);
+        backdrop-filter: blur(14px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.4s ease;
+      }
+
+      .mode-popup.show {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      /* ======================================
+         POPUP BOX
+      ====================================== */
+      .popup-box {
+        width: min(100%, 950px);
+        background: linear-gradient(
+          180deg,
+          rgba(15, 23, 42, 0.96),
+          rgba(2, 6, 23, 0.96)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 34px;
+        padding: 40px;
+        position: relative;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        animation: popupEnter 0.45s ease;
+      }
+
+      @keyframes popupEnter {
+        from {
+          opacity: 0;
+          transform: translateY(40px) scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* ======================================
+         CLOSE BUTTON
+      ====================================== */
+      .close-popup {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        width: 45px;
+        height: 45px;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.06);
+        color: white;
+        font-size: 1rem;
+        transition: 0.3s;
+      }
+
+      .close-popup:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: rotate(90deg);
+      }
+
+      /* ======================================
+         POPUP HEADER
+      ====================================== */
+      .popup-header {
+        margin-bottom: 40px;
+      }
+
+      .popup-header h1 {
+        font-size: 2.3rem;
+        margin-bottom: 12px;
+      }
+
+      .popup-header p {
+        color: var(--soft);
+        line-height: 1.7;
+      }
+
+      /* ======================================
+         POPUP GRID
+      ====================================== */
+      .popup-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 26px;
+      }
+
+      /* ======================================
+         MODE CARD
+      ====================================== */
+      .mode-select-card {
+        position: relative;
+        min-height: 300px;
+        border-radius: 30px;
+        padding: 34px;
+        cursor: pointer;
+        overflow: hidden;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: 0.45s ease;
+      }
+
+      .mode-select-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .mode-select-card.active {
+        border-color: rgba(37, 99, 235, 0.45);
+        box-shadow: 0 0 45px rgba(37, 99, 235, 0.16);
+      }
+
+      /* ======================================
+         MODE STATE
+      ====================================== */
+      .mode-state {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        padding: 10px 18px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.8rem;
+      }
+
+      .mode-select-card.active .mode-state {
+        background: linear-gradient(135deg, #2563eb, #06b6d4);
+      }
+
+      /* ======================================
+         RESPONSIVE
+      ====================================== */
+      @media (max-width: 992px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .grid,
+        .popup-grid {
+          grid-template-columns: 1fr;
+        }
+        .popup-box {
+          padding: 28px;
+        }
+      }
+      /* Customizing the scrollbar for your dark theme */
+
+      /* The width of the entire scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      /* The background track of the scrollbar */
+      ::-webkit-scrollbar-track {
+        background: #020617; /* Matches your --bg1 root variable */
+      }
+
+      /* The draggable handle of the scrollbar */
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b; /* A subtle dark blue-gray */
+        border-radius: 5px;
+        border: 2px solid #020617; /* Padding inside the track */
+      }
+
+      /* Hover effect for the handle to improve usability */
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155; /* Slightly lighter shade on hover */
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ORBS -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <h1>Drive Dashboard</h1>
+      <p>Design and Implementation of a Three-Phase Induction Motor Drive.</p>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="grid">
+      <!-- DOCUMENTATION -->
+      <a href="documentation.html" class="card">
+        <div>
+          <div class="icon blue">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
+              />
+              <path d="M14 3v5h5" />
+            </svg>
+          </div>
+          <div class="content">
+            <h2>Documentation</h2>
+            <p>Technical specifications and system references.</p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- USER GUIDE / SYSTEM USAGE -->
+      <a href="user-guide.html" class="card">
+        <div>
+          <div class="icon cyan">
+            <!-- أيقونة تعبر عن كتاب التعليمات والتعلم وبداخله ترس مدمج هندسياً -->
+            <svg viewBox="0 0 24 24">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path
+                d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+              />
+              <circle cx="12" cy="9.5" r="2.5" />
+              <path d="M12 6v1M12 12v1M9.5 9.5h1M13.5 9.5h1" />
+            </svg>
+          </div>
+          <div class="content">
+            <h2>User Guide</h2>
+            <p>
+              Learn how to interact, configure and operate the drive safely.
+            </p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- ABOUT -->
+      <a href="about.html" class="card">
+        <div>
+          <div class="icon orange">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+          </div>
+          <div class="content">
+            <h2>About</h2>
+            <p>Project overview and academic credits.</p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- OPERATION MODE -->
+      <div class="card" id="openModePopup">
+        <div>
+          <div class="icon purple">
+            <svg viewBox="0 0 24 24">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7z" />
+            </svg>
+          </div>
+          <div class="content">
+            <h2>Operation Mode</h2>
+            <p>Select drive control operation mode.</p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+
+      <!-- calibration (WIFI ONLY) -->
+      <a href="calibration.html" class="card wifi-only">
+        <div>
+          <div class="icon blue">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+              />
+              <path d="M3 3l3 3" />
+            </svg>
+          </div>
+          <div class="content">
+            <h2>Calibration</h2>
+            <p>Auto-tune or manual motor parameters.</p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- CONFIGURATION (WIFI ONLY) -->
+      <a href="configuration.html" class="card wifi-only">
+        <div>
+          <div class="icon cyan">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2v20" />
+              <path d="M5 8l7-6 7 6" />
+            </svg>
+          </div>
+          <div class="content">
+            <h2>Configuration</h2>
+            <p>Configure drive settings and limits.</p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- OVERVIEW (WIFI ONLY) -->
+      <a href="overview.html" class="card wifi-only">
+        <div>
+          <div class="icon blue">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </div>
+          <div class="content">
+            <h2>Overview</h2>
+            <p>Complete system status and diagnostics.</p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- MONITORING (ALWAYS VISIBLE) -->
+      <a href="monitoring.html" class="card">
+        <div>
+          <div class="icon purple">
+            <svg viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="content">
+            <h2>Monitoring</h2>
+            <p>Live telemetry and real-time monitoring.</p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- FAULTS & MAINTENANCE (ALWAYS VISIBLE) -->
+      <a href="maintenance.html" class="card faults-card">
+        <div>
+          <div class="icon red">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+              />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div class="content">
+            <h2>Maintenance</h2>
+            <p>Real-time trip diagnostics, error logs, and fix procedures.</p>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+    </main>
+
+    <!-- STATUS -->
+    <section class="status-bar">
+      <div class="status-box">
+        <div class="status-title">SYSTEM STATUS</div>
+        <div class="status-value">SYSTEM OK</div>
+      </div>
+      <div class="status-box">
+        <div class="status-title">ACTIVE MODE</div>
+        <div class="status-value" id="modeText">REMOTE</div>
+      </div>
+      <div class="status-box">
+        <div class="status-title">VERSION</div>
+        <div class="status-value">STABLE 1.0.0</div>
+      </div>
+    </section>
+
+    <!-- ======================================
+       POPUP
+    ====================================== -->
+    <div class="mode-popup" id="modePopup">
+      <div class="popup-box">
+        <!-- CLOSE -->
+        <button class="close-popup" id="closePopup">✕</button>
+
+        <!-- HEADER -->
+        <div class="popup-header">
+          <h1>Operation Mode</h1>
+          <p>Select how the industrial drive will be controlled.</p>
+        </div>
+
+        <!-- GRID -->
+        <div class="popup-grid">
+          <!-- WIFI -->
+          <div class="mode-select-card active" id="wifiCard">
+            <div class="mode-state">ACTIVE</div>
+            <div class="icon blue">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                <line x1="12" y1="20" x2="12.01" y2="20" />
+              </svg>
+            </div>
+            <div class="content">
+              <h2>Remote Control</h2>
+              <p>Control drive using WiFi, mobile devices and laptops.</p>
+            </div>
+          </div>
+
+          <!-- TERMINAL -->
+          <div class="mode-select-card" id="terminalCard">
+            <div class="mode-state">DISABLED</div>
+            <div class="icon purple">
+              <svg viewBox="0 0 24 24">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+              </svg>
+            </div>
+            <div class="content">
+              <h2>Local Control</h2>
+              <p>External terminal and hardware interaction mode.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+      const openModePopup = document.getElementById("openModePopup");
+      const modePopup = document.getElementById("modePopup");
+      const closePopup = document.getElementById("closePopup");
+      const wifiCard = document.getElementById("wifiCard");
+      const terminalCard = document.getElementById("terminalCard");
+      const wifiTabs = document.querySelectorAll(".wifi-only");
+      const modeText = document.getElementById("modeText");
+
+      /* ==========================
+       OPEN POPUP
+    ========================== */
+      openModePopup.onclick = () => {
+        modePopup.classList.add("show");
+      };
+
+      /* ==========================
+       CLOSE POPUP
+    ========================== */
+      closePopup.onclick = () => {
+        modePopup.classList.remove("show");
+      };
+
+      /* ==========================
+       WIFI MODE
+    ========================== */
+      wifiCard.onclick = () => {
+        wifiCard.classList.add("active");
+        terminalCard.classList.remove("active");
+        wifiCard.querySelector(".mode-state").innerText = "ACTIVE";
+        terminalCard.querySelector(".mode-state").innerText = "DISABLED";
+
+        wifiTabs.forEach((tab) => {
+          tab.style.display = "flex";
+        });
+
+        modeText.innerText = "REMOTE";
+      };
+
+      /* ==========================
+       TERMINAL MODE
+    ========================== */
+      terminalCard.onclick = () => {
+        terminalCard.classList.add("active");
+        wifiCard.classList.remove("active");
+        terminalCard.querySelector(".mode-state").innerText = "ACTIVE";
+        wifiCard.querySelector(".mode-state").innerText = "DISABLED";
+
+        wifiTabs.forEach((tab) => {
+          tab.style.display = "none";
+        });
+
+        modeText.innerText = "LOCAL";
+      };
+    </script>
+  </body>
+</html>

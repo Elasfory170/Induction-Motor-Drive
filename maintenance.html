@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Drive Faults & Maintenance</title>
+
+    <style>
+      :root {
+        --bg1: #020617;
+        --bg2: #0f172a;
+
+        --orange: #ea580c;
+        --orange-glow: #fb923c;
+
+        --red: #ef4444;
+        --green: #22c55e;
+        --blue: #2563eb;
+        --cyan: #06b6d4;
+
+        --white: #f8fafc;
+        --soft: #94a3b8;
+
+        --card: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background: #020617;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(234, 88, 12, 0.14),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(37, 99, 235, 0.14),
+            transparent 28%
+          ),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+
+        color: var(--white);
+
+        padding: 35px 24px;
+
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+
+        background-size: 55px 55px;
+
+        transform: perspective(900px) rotateX(70deg);
+
+        opacity: 0.18;
+
+        animation: gridMove 14s linear infinite;
+
+        pointer-events: none;
+      }
+
+      @keyframes gridMove {
+        from {
+          transform: perspective(900px) rotateX(70deg) translateY(0px);
+        }
+
+        to {
+          transform: perspective(900px) rotateX(70deg) translateY(55px);
+        }
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.22;
+        pointer-events: none;
+      }
+
+      .orb-orange {
+        width: 400px;
+        height: 400px;
+        background: var(--orange-glow);
+        top: -120px;
+        right: -120px;
+      }
+
+      .orb-blue {
+        width: 350px;
+        height: 350px;
+        background: var(--blue);
+        bottom: -120px;
+        left: -120px;
+      }
+
+      .container {
+        width: min(100%, 1450px);
+        margin-inline: auto;
+        position: relative;
+        z-index: 10;
+      }
+
+      .header {
+        margin-bottom: 35px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .title h1 {
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+
+        background: linear-gradient(135deg, #fff 40%, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .title p {
+        color: var(--orange-glow);
+        margin-top: 10px;
+        letter-spacing: 2px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .system-status {
+        background: rgba(255, 255, 255, 0.04);
+
+        border: 1px solid rgba(255, 255, 255, 0.07);
+
+        padding: 18px 24px;
+
+        border-radius: 20px;
+
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        backdrop-filter: blur(16px);
+      }
+
+      .status-light {
+        width: 14px;
+        height: 14px;
+
+        border-radius: 50%;
+
+        background: var(--green);
+
+        box-shadow: 0 0 18px var(--green);
+
+        animation: pulse 1s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.2);
+        }
+
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+      }
+
+      .left,
+      .right {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .card {
+        background: var(--card);
+
+        border: 1px solid rgba(255, 255, 255, 0.06);
+
+        border-radius: 30px;
+
+        padding: 28px;
+
+        backdrop-filter: blur(20px);
+
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+
+        transition:
+          0.4s transform,
+          0.4s border-color,
+          0.4s box-shadow;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+
+        border-color: rgba(251, 146, 60, 0.2);
+
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.4),
+          0 0 24px rgba(251, 146, 60, 0.08);
+      }
+
+      .card-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 22px;
+      }
+
+      .card-title h2 {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .card-title span {
+        color: var(--orange-glow);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      /* ACTIVE FAULTS */
+
+      .fault-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .fault-item {
+        background: rgba(255, 255, 255, 0.03);
+
+        border: 1px solid rgba(255, 255, 255, 0.05);
+
+        border-left: 5px solid var(--red);
+
+        border-radius: 22px;
+
+        padding: 20px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        transition: 0.3s;
+      }
+
+      .fault-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .fault-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .fault-desc {
+        color: var(--soft);
+        margin-top: 6px;
+        font-size: 0.92rem;
+      }
+
+      .fault-code {
+        color: var(--red);
+
+        font-size: 1.3rem;
+        font-weight: 900;
+      }
+
+      /* HEALTH BARS */
+
+      .health-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .health-box {
+        background: rgba(255, 255, 255, 0.03);
+
+        padding: 18px;
+
+        border-radius: 20px;
+
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .health-top {
+        display: flex;
+        justify-content: space-between;
+
+        margin-bottom: 12px;
+      }
+
+      .health-top span:first-child {
+        color: var(--white);
+        font-weight: 600;
+      }
+
+      .health-top span:last-child {
+        color: var(--orange-glow);
+        font-weight: 700;
+      }
+
+      .bar {
+        height: 12px;
+
+        background: rgba(255, 255, 255, 0.06);
+
+        border-radius: 50px;
+
+        overflow: hidden;
+      }
+
+      .fill {
+        height: 100%;
+
+        border-radius: 50px;
+
+        background: linear-gradient(
+          90deg,
+          var(--blue),
+          var(--cyan),
+          var(--orange-glow)
+        );
+      }
+
+      /* LOG TABLE */
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        color: var(--orange-glow);
+
+        font-size: 0.9rem;
+
+        text-align: left;
+
+        padding-bottom: 18px;
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      td {
+        padding: 18px 0;
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+        color: var(--soft);
+      }
+
+      .critical {
+        color: #ef4444;
+        font-weight: 700;
+      }
+
+      .warning {
+        color: #f59e0b;
+        font-weight: 700;
+      }
+
+      .normal {
+        color: #22c55e;
+        font-weight: 700;
+      }
+
+      /* ACTION BUTTONS */
+
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+      }
+
+      .action-btn {
+        border: none;
+
+        padding: 20px;
+
+        border-radius: 20px;
+
+        background: linear-gradient(
+          135deg,
+          rgba(37, 99, 235, 0.18),
+          rgba(251, 146, 60, 0.18)
+        );
+
+        color: white;
+
+        font-size: 1rem;
+        font-weight: 700;
+
+        letter-spacing: 1px;
+
+        cursor: pointer;
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        transition:
+          0.35s transform,
+          0.35s border-color,
+          0.35s box-shadow;
+      }
+
+      .action-btn:hover {
+        transform: translateY(-5px);
+
+        border-color: rgba(251, 146, 60, 0.35);
+
+        box-shadow:
+          0 20px 35px rgba(0, 0, 0, 0.35),
+          0 0 20px rgba(251, 146, 60, 0.12);
+      }
+
+      /* TEMP CIRCLE */
+
+      .temp-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 20px 0;
+      }
+
+      .temp-circle {
+        width: 220px;
+        height: 220px;
+
+        border-radius: 50%;
+
+        background: conic-gradient(
+          #22c55e 0deg,
+          #06b6d4 120deg,
+          #f59e0b 220deg,
+          #ef4444 320deg
+        );
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: relative;
+      }
+
+      .temp-circle::before {
+        content: "";
+
+        position: absolute;
+
+        width: 170px;
+        height: 170px;
+
+        background: #0f172a;
+
+        border-radius: 50%;
+      }
+
+      .temp-content {
+        position: relative;
+        text-align: center;
+      }
+
+      .temp-value {
+        font-size: 3rem;
+        font-weight: 900;
+      }
+
+      .temp-label {
+        color: var(--soft);
+        margin-top: 6px;
+      }
+
+      @media (max-width: 1100px) {
+        .dashboard {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .fault-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+        }
+
+        .actions {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Customizing the scrollbar for your dark theme */
+
+      /* The width of the entire scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      /* The background track of the scrollbar */
+      ::-webkit-scrollbar-track {
+        background: #020617; /* Matches your --bg1 root variable */
+      }
+
+      /* The draggable handle of the scrollbar */
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b; /* A subtle dark blue-gray */
+        border-radius: 5px;
+        border: 2px solid #020617; /* Padding inside the track */
+      }
+
+      /* Hover effect for the handle to improve usability */
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155; /* Slightly lighter shade on hover */
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="orb orb-orange"></div>
+    <div class="orb orb-blue"></div>
+
+    <div class="container">
+      <div class="header">
+        <div class="title">
+          <h1>Faults & Maintenance</h1>
+          <p>Industrial Drive Protection System</p>
+        </div>
+
+        <div class="system-status">
+          <div class="status-light"></div>
+
+          <div>
+            <div style="font-weight: 700">SYSTEM HEALTHY</div>
+
+            <div style="color: var(--soft); font-size: 0.85rem">
+              No Critical Faults Detected
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard">
+        <!-- LEFT SIDE -->
+        <div class="left">
+          <!-- ACTIVE FAULTS -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Active Faults</h2>
+              <span>LIVE ALERTS</span>
+            </div>
+
+            <div class="fault-list">
+              <div class="fault-item">
+                <div>
+                  <div class="fault-name">Over Voltage Protection</div>
+
+                  <div class="fault-desc">
+                    DC Bus voltage exceeded safety threshold.
+                  </div>
+                </div>
+
+                <div class="fault-code">F-101</div>
+              </div>
+
+              <div class="fault-item">
+                <div>
+                  <div class="fault-name">Motor Over Temperature</div>
+
+                  <div class="fault-desc">
+                    Motor thermal sensor reached warning level.
+                  </div>
+                </div>
+
+                <div class="fault-code">F-204</div>
+              </div>
+
+              <div class="fault-item">
+                <div>
+                  <div class="fault-name">Phase Current Imbalance</div>
+
+                  <div class="fault-desc">
+                    Current deviation detected on Phase B.
+                  </div>
+                </div>
+
+                <div class="fault-code">F-310</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EVENT LOG -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Fault Event History</h2>
+              <span>LOG DATABASE</span>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>TIME</th>
+                  <th>EVENT</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>12:48:02</td>
+                  <td>Over Voltage Trip</td>
+                  <td class="critical">CRITICAL</td>
+                </tr>
+
+                <tr>
+                  <td>12:31:55</td>
+                  <td>Cooling Fan Warning</td>
+                  <td class="warning">WARNING</td>
+                </tr>
+
+                <tr>
+                  <td>11:58:20</td>
+                  <td>System Restart Complete</td>
+                  <td class="normal">NORMAL</td>
+                </tr>
+
+                <tr>
+                  <td>11:22:14</td>
+                  <td>Phase Imbalance Detected</td>
+                  <td class="warning">WARNING</td>
+                </tr>
+
+                <tr>
+                  <td>10:45:39</td>
+                  <td>Motor Protection Enabled</td>
+                  <td class="normal">NORMAL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Maintenance Actions</h2>
+              <span>CONTROL PANEL</span>
+            </div>
+
+            <div class="actions">
+              <button class="action-btn">RESET FAULTS</button>
+
+              <button class="action-btn">EXPORT LOGS</button>
+
+              <button class="action-btn">RUN DIAGNOSTICS</button>
+
+              <button class="action-btn">EMERGENCY STOP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right">
+          <!-- THERMAL -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Thermal Condition</h2>
+              <span>REAL TIME</span>
+            </div>
+
+            <div class="temp-wrapper">
+              <div class="temp-circle">
+                <div class="temp-content">
+                  <div class="temp-value" id="tempValue">72°</div>
+
+                  <div class="temp-label">Drive Temperature</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HEALTH -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Drive Health Status</h2>
+              <span>SYSTEM ANALYSIS</span>
+            </div>
+
+            <div class="health-grid">
+              <div class="health-box">
+                <div class="health-top">
+                  <span>IGBT Modules</span>
+                  <span>92%</span>
+                </div>
+
+                <div class="bar">
+                  <div class="fill" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div class="health-box">
+                <div class="health-top">
+                  <span>Cooling System</span>
+                  <span>78%</span>
+                </div>
+
+                <div class="bar">
+                  <div class="fill" style="width: 78%"></div>
+                </div>
+              </div>
+
+              <div class="health-box">
+                <div class="health-top">
+                  <span>DC Capacitors</span>
+                  <span>88%</span>
+                </div>
+
+                <div class="bar">
+                  <div class="fill" style="width: 88%"></div>
+                </div>
+              </div>
+
+              <div class="health-box">
+                <div class="health-top">
+                  <span>Motor Bearings</span>
+                  <span>81%</span>
+                </div>
+
+                <div class="bar">
+                  <div class="fill" style="width: 81%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NEXT SERVICE -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Predictive Maintenance</h2>
+              <span>AI ANALYTICS</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <div
+                style="
+                  background: rgba(255, 255, 255, 0.03);
+                  padding: 20px;
+                  border-radius: 20px;
+                  border: 1px solid rgba(255, 255, 255, 0.05);
+                "
+              >
+                <div style="color: var(--soft); margin-bottom: 10px">
+                  NEXT SCHEDULED SERVICE
+                </div>
+
+                <div style="font-size: 2rem; font-weight: 900">16 DAYS</div>
+              </div>
+
+              <div
+                style="
+                  background: rgba(255, 255, 255, 0.03);
+                  padding: 20px;
+                  border-radius: 20px;
+                  border: 1px solid rgba(255, 255, 255, 0.05);
+                "
+              >
+                <div style="color: var(--soft); margin-bottom: 10px">
+                  ESTIMATED DRIVE LIFE
+                </div>
+
+                <div style="font-size: 2rem; font-weight: 900">8.4 YEARS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // LIVE TEMPERATURE UPDATE
+
+      function updateTemperature() {
+        const temp = Math.floor(65 + Math.random() * 15);
+
+        document.getElementById("tempValue").innerText = temp + "°";
+      }
+
+      setInterval(updateTemperature, 2000);
+    </script>
+  </body>
+</html>

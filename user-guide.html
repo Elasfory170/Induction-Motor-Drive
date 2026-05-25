@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>User Guides</title>
+
+    <style>
+      :root {
+        --bg1: #020617;
+        --bg2: #0f172a;
+
+        --blue: #2563eb;
+        --cyan: #06b6d4;
+
+        --orange: #ea580c;
+        --orange-glow: #fb923c;
+
+        --white: #f8fafc;
+        --soft: #94a3b8;
+
+        --glass: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.015)
+        );
+
+        --border: rgba(255, 255, 255, 0.07);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      html,
+      body {
+        background: #020617;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(234, 88, 12, 0.14),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(37, 99, 235, 0.14),
+            transparent 28%
+          ),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+
+        color: var(--white);
+
+        padding: 70px 26px;
+
+        position: relative;
+      }
+
+      /* =========================================
+         3D GRID
+      ========================================= */
+
+      body::before {
+        content: "";
+
+        position: fixed;
+        inset: 0;
+
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+
+        background-size: 55px 55px;
+
+        transform: perspective(900px) rotateX(70deg);
+
+        opacity: 0.18;
+
+        animation: gridMove 14s linear infinite;
+
+        pointer-events: none;
+      }
+
+      @keyframes gridMove {
+        from {
+          transform: perspective(900px) rotateX(70deg) translateY(0);
+        }
+
+        to {
+          transform: perspective(900px) rotateX(70deg) translateY(55px);
+        }
+      }
+
+      /* =========================================
+         FLOATING ORBS
+      ========================================= */
+
+      .orb {
+        position: fixed;
+
+        border-radius: 50%;
+
+        filter: blur(130px);
+
+        opacity: 0.22;
+
+        pointer-events: none;
+      }
+
+      .orb-orange {
+        width: 420px;
+        height: 420px;
+
+        background: var(--orange-glow);
+
+        top: -120px;
+        right: -120px;
+      }
+
+      .orb-blue {
+        width: 360px;
+        height: 360px;
+
+        background: var(--blue);
+
+        bottom: -120px;
+        left: -120px;
+      }
+
+      /* =========================================
+         CONTAINER
+      ========================================= */
+
+      .container {
+        width: min(100%, 1280px);
+
+        margin-inline: auto;
+
+        position: relative;
+        z-index: 10;
+      }
+
+      /* =========================================
+         HEADER
+      ========================================= */
+
+      .header {
+        text-align: center;
+
+        margin-bottom: 70px;
+
+        animation: fadeUp 0.9s ease forwards;
+      }
+
+      .header h1 {
+        font-size: clamp(2.6rem, 6vw, 4.5rem);
+
+        font-weight: 900;
+
+        text-transform: uppercase;
+
+        letter-spacing: 4px;
+
+        margin-bottom: 14px;
+
+        background: linear-gradient(135deg, #ffffff 35%, #94a3b8 100%);
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        text-shadow: 0 0 40px rgba(6, 182, 212, 0.2);
+      }
+
+      .header p {
+        color: var(--cyan);
+
+        font-size: 1.05rem;
+
+        letter-spacing: 2px;
+
+        font-weight: 700;
+
+        text-transform: uppercase;
+      }
+
+      /* =========================================
+         GRID
+      ========================================= */
+
+      .guides-grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+
+        gap: 32px;
+      }
+
+      /* =========================================
+         VIDEO CARD
+      ========================================= */
+
+      .video-card {
+        background: var(--glass);
+
+        border: 1px solid var(--border);
+
+        border-radius: 30px;
+
+        overflow: hidden;
+
+        backdrop-filter: blur(22px);
+
+        position: relative;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.35s,
+          box-shadow 0.35s;
+
+        animation: fadeUp 0.8s ease forwards;
+
+        opacity: 0;
+      }
+
+      .video-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+
+      .video-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .video-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      .video-card:hover {
+        transform: translateY(-10px);
+
+        border-color: rgba(6, 182, 212, 0.35);
+
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.45),
+          0 0 35px rgba(6, 182, 212, 0.12);
+      }
+
+      /* =========================================
+         THUMBNAIL
+      ========================================= */
+
+      .thumbnail {
+        position: relative;
+
+        height: 230px;
+
+        overflow: hidden;
+      }
+
+      .thumbnail img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        transition: transform 0.7s ease;
+      }
+
+      .video-card:hover .thumbnail img {
+        transform: scale(1.08);
+      }
+
+      .thumbnail::after {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+          to top,
+          rgba(2, 6, 23, 0.9),
+          rgba(2, 6, 23, 0.15)
+        );
+      }
+
+      /* =========================================
+         PLAY BUTTON
+      ========================================= */
+
+      .play-button {
+        width: 78px;
+        height: 78px;
+
+        border-radius: 24px;
+
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+
+        z-index: 5;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(
+          135deg,
+          rgba(6, 182, 212, 0.22),
+          rgba(37, 99, 235, 0.22)
+        );
+
+        border: 1px solid rgba(255, 255, 255, 0.12);
+
+        backdrop-filter: blur(10px);
+
+        transition: 0.35s ease;
+      }
+
+      .play-button svg {
+        width: 28px;
+        height: 28px;
+
+        fill: var(--white);
+      }
+
+      .video-card:hover .play-button {
+        transform: translate(-50%, -50%) scale(1.1);
+
+        background: linear-gradient(
+          135deg,
+          rgba(6, 182, 212, 0.35),
+          rgba(37, 99, 235, 0.35)
+        );
+
+        box-shadow: 0 0 25px rgba(6, 182, 212, 0.3);
+      }
+
+      /* =========================================
+         CONTENT
+      ========================================= */
+
+      .card-content {
+        padding: 28px;
+      }
+
+      .lesson {
+        color: var(--cyan);
+
+        font-size: 0.82rem;
+
+        font-weight: 800;
+
+        letter-spacing: 2px;
+
+        text-transform: uppercase;
+      }
+
+      .video-title {
+        font-size: 1.4rem;
+
+        font-weight: 800;
+
+        line-height: 1.4;
+
+        margin-top: 10px;
+      }
+
+      .video-desc {
+        margin-top: 14px;
+
+        color: var(--soft);
+
+        line-height: 1.8;
+
+        font-size: 0.96rem;
+      }
+
+      /* =========================================
+         FOOTER
+      ========================================= */
+
+      .card-footer {
+        margin-top: 24px;
+
+        padding-top: 18px;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .watch-now {
+        color: var(--white);
+
+        font-weight: 600;
+
+        opacity: 0.8;
+
+        transition: 0.3s ease;
+      }
+
+      .video-card:hover .watch-now {
+        color: var(--cyan);
+
+        opacity: 1;
+      }
+
+      .duration {
+        padding: 6px 12px;
+
+        border-radius: 10px;
+
+        background: rgba(255, 255, 255, 0.05);
+
+        color: var(--soft);
+
+        font-size: 0.82rem;
+
+        font-weight: 600;
+      }
+
+      /* =========================================
+         MODAL
+      ========================================= */
+
+      .video-modal {
+        position: fixed;
+        inset: 0;
+
+        background: rgba(2, 6, 23, 0.82);
+
+        backdrop-filter: blur(16px);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 24px;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: 0.35s ease;
+
+        z-index: 9999;
+      }
+
+      .video-modal.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        width: min(1200px, 100%);
+        height: min(760px, 92vh);
+
+        background: linear-gradient(
+          180deg,
+          rgba(15, 23, 42, 0.96),
+          rgba(15, 23, 42, 0.92)
+        );
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        border-radius: 32px;
+
+        overflow: hidden;
+
+        transform: scale(0.9);
+
+        transition: 0.35s ease;
+
+        box-shadow:
+          0 40px 100px rgba(0, 0, 0, 0.65),
+          0 0 50px rgba(6, 182, 212, 0.12);
+      }
+
+      .video-modal.active .modal-content {
+        transform: scale(1);
+      }
+
+      /* =========================================
+         MODAL TOPBAR
+      ========================================= */
+
+      .modal-topbar {
+        height: 82px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 0 26px;
+
+        background: rgba(255, 255, 255, 0.025);
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .modal-title {
+        font-size: 1.05rem;
+
+        font-weight: 700;
+
+        letter-spacing: 1px;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .modal-btn {
+        width: 48px;
+        height: 48px;
+
+        border-radius: 16px;
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        background: rgba(255, 255, 255, 0.04);
+
+        color: var(--white);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        cursor: pointer;
+
+        transition: 0.3s ease;
+      }
+
+      .modal-btn svg {
+        width: 20px;
+        height: 20px;
+
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+      }
+
+      .modal-btn:hover {
+        transform: translateY(-2px);
+
+        background: rgba(6, 182, 212, 0.15);
+
+        border-color: rgba(6, 182, 212, 0.35);
+      }
+
+      /* =========================================
+         VIDEO WRAPPER
+      ========================================= */
+
+      .video-wrapper {
+        width: 100%;
+        height: calc(100% - 82px);
+
+        background: #000;
+      }
+
+      .video-wrapper iframe {
+        width: 100%;
+        height: 100%;
+
+        border: none;
+      }
+
+      /* =========================================
+         ANIMATION
+      ========================================= */
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* =========================================
+         RESPONSIVE
+      ========================================= */
+
+      @media (max-width: 768px) {
+        body {
+          padding: 40px 18px;
+        }
+
+        .guides-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .thumbnail {
+          height: 210px;
+        }
+
+        .modal-content {
+          height: 75vh;
+        }
+
+        .modal-topbar {
+          padding-inline: 18px;
+        }
+
+        .card-content {
+          padding: 24px;
+        }
+      }
+
+      /* Customizing the scrollbar for your dark theme */
+
+      /* The width of the entire scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      /* The background track of the scrollbar */
+      ::-webkit-scrollbar-track {
+        background: #020617; /* Matches your --bg1 root variable */
+      }
+
+      /* The draggable handle of the scrollbar */
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b; /* A subtle dark blue-gray */
+        border-radius: 5px;
+        border: 2px solid #020617; /* Padding inside the track */
+      }
+
+      /* Hover effect for the handle to improve usability */
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155; /* Slightly lighter shade on hover */
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Background -->
+    <div class="orb orb-orange"></div>
+    <div class="orb orb-blue"></div>
+
+    <div class="container">
+      <!-- HEADER -->
+      <header class="header">
+        <h1>User Guides</h1>
+        <p>Interactive Video Tutorials & System Manuals</p>
+      </header>
+
+      <!-- CARDS -->
+      <div class="guides-grid">
+        <!-- CARD 1 -->
+        <div
+          class="video-card"
+          data-video="zt9anNjlTc8"
+          data-title="System Quick Start & Wiring"
+        >
+          <div class="thumbnail">
+            <img
+              src="https://img.youtube.com/vi/zt9anNjlTc8/maxresdefault.jpg"
+              alt="Video Thumbnail"
+            />
+
+            <div class="play-button">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="card-content">
+            <span class="lesson">Lesson 01</span>
+
+            <h3 class="video-title">System Quick Start & Wiring</h3>
+
+            <p class="video-desc">
+              Learn how to safely wire the drive system, connect the induction
+              motor, and complete the startup sequence.
+            </p>
+
+            <div class="card-footer">
+              <span class="watch-now">Watch Tutorial →</span>
+
+              <span class="duration">05:20</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div
+          class="video-card"
+          data-video="yEPe7RDtkgo"
+          data-title="Motor Auto-Tuning Process"
+        >
+          <div class="thumbnail">
+            <img
+              src="https://img.youtube.com/vi/yEPe7RDtkgo/maxresdefault.jpg"
+              alt="Video Thumbnail"
+            />
+
+            <div class="play-button">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="card-content">
+            <span class="lesson">Lesson 02</span>
+
+            <h3 class="video-title">Motor Auto-Tuning Process</h3>
+
+            <p class="video-desc">
+              Configure static and dynamic auto-tuning to accurately measure
+              motor parameters and optimize performance.
+            </p>
+
+            <div class="card-footer">
+              <span class="watch-now">Watch Tutorial →</span>
+
+              <span class="duration">08:45</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div
+          class="video-card"
+          data-video="59HBoIXzX_c"
+          data-title="Dashboard Customization"
+        >
+          <div class="thumbnail">
+            <img
+              src="https://img.youtube.com/vi/59HBoIXzX_c/maxresdefault.jpg"
+              alt="Video Thumbnail"
+            />
+
+            <div class="play-button">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="card-content">
+            <span class="lesson">Lesson 03</span>
+
+            <h3 class="video-title">Dashboard Customization</h3>
+
+            <p class="video-desc">
+              Personalize your monitoring dashboard using interactive widgets,
+              layout editing, and live telemetry controls.
+            </p>
+
+            <div class="card-footer">
+              <span class="watch-now">Watch Tutorial →</span>
+
+              <span class="duration">04:15</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================
+         VIDEO MODAL
+    ========================================== -->
+
+    <div class="video-modal" id="videoModal">
+      <div class="modal-content" id="modalContent">
+        <!-- TOPBAR -->
+        <div class="modal-topbar">
+          <div class="modal-title" id="modalTitle">Video Tutorial</div>
+
+          <div class="modal-actions">
+            <!-- FULLSCREEN -->
+            <button class="modal-btn" id="fullscreenBtn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
+                />
+              </svg>
+            </button>
+
+            <!-- CLOSE -->
+            <button class="modal-btn" id="closeModal">
+              <svg viewBox="0 0 24 24">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="video-wrapper">
+          <iframe
+            id="videoFrame"
+            src=""
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            "
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const cards = document.querySelectorAll(".video-card");
+
+      const modal = document.getElementById("videoModal");
+
+      const videoFrame = document.getElementById("videoFrame");
+
+      const modalTitle = document.getElementById("modalTitle");
+
+      const closeModal = document.getElementById("closeModal");
+
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+      const modalContent = document.getElementById("modalContent");
+
+      /* =========================================
+         OPEN VIDEO
+      ========================================= */
+
+      function openVideo(videoId, title) {
+        modal.classList.add("active");
+
+        modalTitle.textContent = title;
+
+        videoFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const videoId = card.dataset.video;
+
+          const title = card.dataset.title;
+
+          openVideo(videoId, title);
+        });
+      });
+
+      /* =========================================
+         CLOSE MODAL
+      ========================================= */
+
+      function closeVideoModal() {
+        modal.classList.remove("active");
+
+        setTimeout(() => {
+          videoFrame.src = "";
+        }, 300);
+      }
+
+      closeModal.addEventListener("click", closeVideoModal);
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          closeVideoModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeVideoModal();
+        }
+      });
+
+      /* =========================================
+         FULLSCREEN
+      ========================================= */
+
+      fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          modalContent.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen();
+        }
+      });
+    </script>
+  </body>
+</html>

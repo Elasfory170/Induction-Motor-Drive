@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Induction Motor Drive Project</title>
+
+    <style>
+      :root {
+        --bg1: #020617;
+        --bg2: #0f172a;
+        --blue: #2563eb;
+        --cyan: #06b6d4;
+        --purple: #8b5cf6;
+        --orange: #ea580c;
+        --orange-glow: #fb923c;
+        --white: #f8fafc;
+        --soft: #94a3b8;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background: #020617;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(234, 88, 12, 0.15),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(37, 99, 235, 0.15),
+            transparent 30%
+          ),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+        color: var(--white);
+        padding: 60px 24px;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 55px 55px;
+        transform: perspective(900px) rotateX(70deg);
+        opacity: 0.18;
+        animation: gridMove 14s linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes gridMove {
+        from {
+          transform: perspective(900px) rotateX(70deg) translateY(0px);
+        }
+        to {
+          transform: perspective(900px) rotateX(70deg) translateY(55px);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header {
+        opacity: 0;
+        animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+      section:nth-of-type(1) {
+        opacity: 0;
+        animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        animation-delay: 0.15s;
+      }
+
+      section:nth-of-type(2) {
+        opacity: 0;
+        animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        animation-delay: 0.25s;
+      }
+
+      section:nth-of-type(3) {
+        opacity: 0;
+        animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        animation-delay: 0.35s;
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(130px);
+        opacity: 0.22;
+        pointer-events: none;
+      }
+
+      .orb-orange {
+        width: 400px;
+        height: 400px;
+        background: var(--orange-glow);
+        top: -120px;
+        right: -120px;
+      }
+
+      .orb-blue {
+        width: 350px;
+        height: 350px;
+        background: var(--blue);
+        bottom: -120px;
+        left: -120px;
+      }
+
+      .container {
+        width: min(100%, 1150px);
+        margin-inline: auto;
+        position: relative;
+        z-index: 10;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 65px;
+      }
+
+      .header h1 {
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        font-weight: 900;
+        letter-spacing: 4px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        background: linear-gradient(135deg, #ffffff 40%, var(--soft));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 40px rgba(251, 146, 60, 0.15);
+      }
+
+      .header p {
+        color: var(--orange-glow);
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 1.05rem;
+      }
+
+      section {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 30px;
+        padding: 45px;
+        margin-bottom: 45px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+        transition:
+          border-color 0.4s,
+          box-shadow 0.4s,
+          transform 0.4s;
+      }
+
+      section:hover {
+        border-color: rgba(251, 146, 60, 0.2);
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.45),
+          0 0 30px rgba(251, 146, 60, 0.05);
+        transform: translateY(-4px);
+      }
+
+      section h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--white);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding-bottom: 14px;
+      }
+
+      section h2 span {
+        color: var(--orange-glow);
+        font-weight: 900;
+        font-size: 1.4rem;
+      }
+
+      .overview-text {
+        color: var(--soft);
+        line-height: 1.9;
+        font-size: 1.1rem;
+        text-align: justify;
+      }
+
+      .overview-text strong {
+        color: var(--orange-glow);
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        margin-top: 25px;
+      }
+
+      .member-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 22px;
+        padding: 32px 24px;
+        text-align: center;
+        transition:
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.4s,
+          box-shadow 0.4s;
+      }
+
+      .member-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(251, 146, 60, 0.35);
+        box-shadow:
+          0 20px 40px rgba(0, 0, 0, 0.4),
+          0 0 20px rgba(251, 146, 60, 0.1);
+      }
+
+      .member-avatar {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(251, 146, 60, 0.15),
+          rgba(37, 99, 235, 0.15)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 22px;
+        transition: all 0.4s ease;
+      }
+
+      .member-avatar svg {
+        width: 34px;
+        height: 34px;
+        fill: none;
+        stroke: var(--soft);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition:
+          stroke 0.3s,
+          transform 0.4s;
+      }
+
+      .member-card:hover .member-avatar {
+        background: linear-gradient(
+          135deg,
+          rgba(251, 146, 60, 0.25),
+          rgba(37, 99, 235, 0.25)
+        );
+        border-color: rgba(251, 146, 60, 0.5);
+      }
+
+      .member-card:hover .member-avatar svg {
+        stroke: var(--white);
+        transform: scale(1.1);
+      }
+
+      .member-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--white);
+      }
+
+      .member-role {
+        font-size: 0.9rem;
+        color: var(--soft);
+        font-weight: 500;
+        line-height: 1.6;
+      }
+
+      .supervisor-box .member-role {
+        color: var(--cyan);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 40px 16px;
+        }
+
+        section {
+          padding: 30px 20px;
+        }
+
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header {
+          margin-bottom: 45px;
+        }
+      }
+
+      /* Customizing the scrollbar for your dark theme */
+
+      /* The width of the entire scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      /* The background track of the scrollbar */
+      ::-webkit-scrollbar-track {
+        background: #020617; /* Matches your --bg1 root variable */
+      }
+
+      /* The draggable handle of the scrollbar */
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b; /* A subtle dark blue-gray */
+        border-radius: 5px;
+        border: 2px solid #020617; /* Padding inside the track */
+      }
+
+      /* Hover effect for the handle to improve usability */
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155; /* Slightly lighter shade on hover */
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="orb orb-orange"></div>
+    <div class="orb orb-blue"></div>
+
+    <div class="container">
+      <header class="header">
+        <h1>About Project</h1>
+        <p>Design & Implementation of an Induction Motor Drive System</p>
+      </header>
+
+      <section>
+        <h2><span>01.</span> Project Overview</h2>
+
+        <p class="overview-text">
+          This project presents a complete intelligent control ecosystem for
+          <strong>Three-Phase Induction Motor Drives</strong>, combining modern
+          power electronics with advanced monitoring and protection systems. The
+          platform delivers accurate speed and torque control while offering
+          real-time diagnostics, live telemetry visualization, predictive fault
+          detection, and an interactive industrial-grade dashboard interface for
+          enhanced performance and reliability.
+        </p>
+      </section>
+
+      <section class="supervisor-box">
+        <h2><span>02.</span> Project Supervision</h2>
+
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Prof. Dr. Abdullah Al-Sayed</div>
+            <div class="member-role">Principal Supervisor</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Prof. Dr. Marwa Fayez</div>
+            <div class="member-role">Co-Supervisor</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Eng. Khaled Habib</div>
+            <div class="member-role">Teaching Assistant</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span>03.</span> Development Team</h2>
+
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Mahmoud Saad</div>
+            <div class="member-role">Project Manager</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Ayman Elasfory</div>
+            <div class="member-role">Technical Lead</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Khaled Antar</div>
+            <div class="member-role">Embedded Software</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Ahmad Ezzat</div>
+            <div class="member-role">Project Sponsor</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Muhammad Al-Suwali</div>
+            <div class="member-role">Project Sponsor</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Abdulrahman El-Hak</div>
+            <div class="member-role">Project Sponsor</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Radwa Maher</div>
+            <div class="member-role">Project Sponsor</div>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+
+            <div class="member-name">Mona Muhammad</div>
+            <div class="member-role">Project Sponsor</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

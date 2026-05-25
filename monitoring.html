@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drive Monitoring Dashboard</title>
+
+    <style>
+      :root {
+        --bg1: #020617;
+        --bg2: #0f172a;
+
+        --blue: #2563eb;
+        --cyan: #06b6d4;
+        --purple: #8b5cf6;
+        --orange: #ea580c;
+        --orange-glow: #fb923c;
+
+        --white: #f8fafc;
+        --soft: #94a3b8;
+
+        --card: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background: #020617;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(234, 88, 12, 0.14),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(37, 99, 235, 0.14),
+            transparent 28%
+          ),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+
+        color: var(--white);
+        padding: 35px 22px;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+
+        background-size: 55px 55px;
+
+        transform: perspective(900px) rotateX(70deg);
+
+        opacity: 0.18;
+
+        animation: gridMove 14s linear infinite;
+
+        pointer-events: none;
+      }
+
+      @keyframes gridMove {
+        from {
+          transform: perspective(900px) rotateX(70deg) translateY(0px);
+        }
+
+        to {
+          transform: perspective(900px) rotateX(70deg) translateY(55px);
+        }
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.22;
+        pointer-events: none;
+      }
+
+      .orb-orange {
+        width: 400px;
+        height: 400px;
+        background: var(--orange-glow);
+        top: -120px;
+        right: -120px;
+      }
+
+      .orb-blue {
+        width: 350px;
+        height: 350px;
+        background: var(--blue);
+        bottom: -120px;
+        left: -120px;
+      }
+
+      .container {
+        width: min(100%, 1450px);
+        margin-inline: auto;
+        position: relative;
+        z-index: 10;
+      }
+
+      .header {
+        margin-bottom: 35px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .title h1 {
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+
+        background: linear-gradient(135deg, #fff 40%, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .title p {
+        color: var(--orange-glow);
+        letter-spacing: 2px;
+        margin-top: 10px;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .status-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+
+        padding: 18px 26px;
+
+        border-radius: 20px;
+
+        backdrop-filter: blur(14px);
+
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .status-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #22c55e;
+
+        box-shadow: 0 0 15px #22c55e;
+
+        animation: pulse 1s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+
+        50% {
+          transform: scale(1.25);
+          opacity: 0.5;
+        }
+
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 24px;
+      }
+
+      .left-panel,
+      .right-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .card {
+        background: var(--card);
+
+        border: 1px solid rgba(255, 255, 255, 0.06);
+
+        border-radius: 28px;
+
+        padding: 28px;
+
+        backdrop-filter: blur(18px);
+
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+
+        position: relative;
+
+        overflow: hidden;
+
+        transition:
+          0.4s border-color,
+          0.4s transform,
+          0.4s box-shadow;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+
+        border-color: rgba(251, 146, 60, 0.22);
+
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.4),
+          0 0 25px rgba(251, 146, 60, 0.08);
+      }
+
+      .card-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 22px;
+      }
+
+      .card-title h2 {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .card-title span {
+        color: var(--orange-glow);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 18px;
+      }
+
+      .stat-box {
+        background: rgba(255, 255, 255, 0.03);
+
+        border-radius: 22px;
+
+        padding: 22px;
+
+        border: 1px solid rgba(255, 255, 255, 0.05);
+
+        position: relative;
+
+        overflow: hidden;
+      }
+
+      .stat-box::before {
+        content: "";
+
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.04),
+          transparent
+        );
+
+        pointer-events: none;
+      }
+
+      .stat-label {
+        color: var(--soft);
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+        letter-spacing: 1px;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      .stat-unit {
+        color: var(--orange-glow);
+        font-size: 1rem;
+        margin-left: 4px;
+      }
+
+      .three-phase {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .phase-card {
+        background: rgba(255, 255, 255, 0.03);
+
+        border: 1px solid rgba(255, 255, 255, 0.05);
+
+        border-radius: 22px;
+
+        padding: 22px;
+
+        text-align: center;
+      }
+
+      .phase-name {
+        color: var(--soft);
+        margin-bottom: 12px;
+        letter-spacing: 2px;
+      }
+
+      .phase-value {
+        font-size: 2.1rem;
+        font-weight: 800;
+      }
+
+      .gauge-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+      }
+
+      .gauge-card {
+        background: rgba(255, 255, 255, 0.03);
+
+        border-radius: 24px;
+
+        padding: 22px;
+
+        border: 1px solid rgba(255, 255, 255, 0.05);
+
+        text-align: center;
+      }
+
+      .gauge {
+        width: 210px;
+        height: 110px;
+
+        margin: auto;
+
+        position: relative;
+
+        overflow: hidden;
+      }
+
+      .gauge-body {
+        width: 210px;
+        height: 210px;
+
+        border-radius: 50%;
+
+        background: conic-gradient(
+          from 180deg,
+          #2563eb,
+          #06b6d4,
+          #22c55e,
+          #f59e0b,
+          #ea580c,
+          #dc2626
+        );
+
+        position: absolute;
+        top: 0;
+      }
+
+      .gauge-cover {
+        width: 160px;
+        height: 160px;
+
+        background: #0f172a;
+
+        border-radius: 50%;
+
+        position: absolute;
+
+        top: 25px;
+        left: 25px;
+
+        box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.04);
+      }
+
+      .needle {
+        width: 5px;
+        height: 90px;
+
+        background: white;
+
+        position: absolute;
+
+        left: 50%;
+        bottom: 10px;
+
+        transform-origin: bottom center;
+
+        border-radius: 10px;
+      }
+
+      .gauge-value {
+        margin-top: 12px;
+        font-size: 2rem;
+        font-weight: 900;
+      }
+
+      .gauge-label {
+        color: var(--soft);
+        margin-top: 5px;
+      }
+
+      .chart-card {
+        height: 420px;
+      }
+
+      canvas {
+        width: 100%;
+        height: 320px;
+      }
+
+      .footer-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+      }
+
+      .mini-card {
+        background: rgba(255, 255, 255, 0.03);
+
+        border-radius: 18px;
+
+        padding: 18px;
+
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .mini-title {
+        color: var(--soft);
+        margin-bottom: 10px;
+        font-size: 0.85rem;
+      }
+
+      .mini-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+      }
+
+      @media (max-width: 1100px) {
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .three-phase {
+          grid-template-columns: 1fr;
+        }
+
+        .gauge-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      /* Customizing the scrollbar for your dark theme */
+
+      /* The width of the entire scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      /* The background track of the scrollbar */
+      ::-webkit-scrollbar-track {
+        background: #020617; /* Matches your --bg1 root variable */
+      }
+
+      /* The draggable handle of the scrollbar */
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b; /* A subtle dark blue-gray */
+        border-radius: 5px;
+        border: 2px solid #020617; /* Padding inside the track */
+      }
+
+      /* Hover effect for the handle to improve usability */
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155; /* Slightly lighter shade on hover */
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="orb orb-orange"></div>
+    <div class="orb orb-blue"></div>
+
+    <div class="container">
+      <div class="header">
+        <div class="title">
+          <h1>Drive Monitoring</h1>
+          <p>Real-Time Industrial Telemetry System</p>
+        </div>
+
+        <div class="status-box">
+          <div class="status-dot"></div>
+          <div>
+            <div style="font-weight: 700">SYSTEM ONLINE</div>
+            <div style="color: var(--soft); font-size: 0.85rem">
+              Live Monitoring Active
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- LEFT -->
+        <div class="left-panel">
+          <div class="card">
+            <div class="card-title">
+              <h2>DC Bus Monitoring</h2>
+              <span>LIVE</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label">DC BUS VOLTAGE</div>
+                <div class="stat-value">
+                  <span id="dcVoltage">540</span>
+                  <span class="stat-unit">V</span>
+                </div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-label">DC BUS CURRENT</div>
+                <div class="stat-value">
+                  <span id="dcCurrent">12.6</span>
+                  <span class="stat-unit">A</span>
+                </div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-label">TEMPERATURE</div>
+                <div class="stat-value">
+                  <span id="tempValue">48</span>
+                  <span class="stat-unit">°C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPEED GRAPH -->
+          <div class="card chart-card">
+            <div class="card-title">
+              <h2>Motor Speed Graph</h2>
+              <span>RPM</span>
+            </div>
+
+            <canvas id="speedChart"></canvas>
+          </div>
+
+          <!-- VOLTAGES -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Three Phase Voltages</h2>
+              <span>VAC</span>
+            </div>
+
+            <div class="three-phase">
+              <div class="phase-card">
+                <div class="phase-name">PHASE A</div>
+                <div class="phase-value" id="va">221</div>
+              </div>
+
+              <div class="phase-card">
+                <div class="phase-name">PHASE B</div>
+                <div class="phase-value" id="vb">223</div>
+              </div>
+
+              <div class="phase-card">
+                <div class="phase-name">PHASE C</div>
+                <div class="phase-value" id="vc">220</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-panel">
+          <!-- GAUGES -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Speed & Torque</h2>
+              <span>REAL TIME</span>
+            </div>
+
+            <div class="gauge-grid">
+              <div class="gauge-card">
+                <div class="gauge">
+                  <div class="gauge-body"></div>
+                  <div class="gauge-cover"></div>
+
+                  <div class="needle" id="speedNeedle"></div>
+                </div>
+
+                <div class="gauge-value" id="speedGauge">1450 RPM</div>
+
+                <div class="gauge-label">Motor Speed</div>
+              </div>
+
+              <div class="gauge-card">
+                <div class="gauge">
+                  <div class="gauge-body"></div>
+                  <div class="gauge-cover"></div>
+
+                  <div class="needle" id="torqueNeedle"></div>
+                </div>
+
+                <div class="gauge-value" id="torqueGauge">18 Nm</div>
+
+                <div class="gauge-label">Motor Torque</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CURRENTS -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Three Phase Currents</h2>
+              <span>AMPERE</span>
+            </div>
+
+            <div class="three-phase">
+              <div class="phase-card">
+                <div class="phase-name">PHASE A</div>
+                <div class="phase-value" id="ia">10.8</div>
+              </div>
+
+              <div class="phase-card">
+                <div class="phase-name">PHASE B</div>
+                <div class="phase-value" id="ib">11.1</div>
+              </div>
+
+              <div class="phase-card">
+                <div class="phase-name">PHASE C</div>
+                <div class="phase-value" id="ic">10.9</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXTRA -->
+          <div class="card">
+            <div class="card-title">
+              <h2>Drive Analytics</h2>
+              <span>SYSTEM DATA</span>
+            </div>
+
+            <div class="footer-stats">
+              <div class="mini-card">
+                <div class="mini-title">OUTPUT FREQUENCY</div>
+                <div class="mini-value" id="freq">49.8 Hz</div>
+              </div>
+
+              <div class="mini-card">
+                <div class="mini-title">EFFICIENCY</div>
+                <div class="mini-value" id="eff">95.2%</div>
+              </div>
+
+              <div class="mini-card">
+                <div class="mini-title">POWER FACTOR</div>
+                <div class="mini-value" id="pf">0.97</div>
+              </div>
+
+              <div class="mini-card">
+                <div class="mini-title">STATUS</div>
+                <div class="mini-value" style="color: #22c55e">NORMAL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =========================
+      // SPEED GRAPH
+      // =========================
+
+      const canvas = document.getElementById("speedChart");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = canvas.offsetWidth;
+      canvas.height = 320;
+
+      let speedData = [];
+
+      for (let i = 0; i < 60; i++) {
+        speedData.push(1450);
+      }
+
+      function drawChart() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // GRID
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = 1;
+
+        for (let i = 0; i < 8; i++) {
+          let y = (canvas.height / 8) * i;
+
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvas.width, y);
+          ctx.stroke();
+        }
+
+        // GRAPH
+        ctx.beginPath();
+
+        speedData.forEach((value, index) => {
+          let x = (index / (speedData.length - 1)) * canvas.width;
+
+          let y = canvas.height - ((value - 1000) / 700) * canvas.height;
+
+          if (index === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        });
+
+        ctx.strokeStyle = "#fb923c";
+        ctx.lineWidth = 4;
+
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = "#fb923c";
+
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+
+        // FILL
+        ctx.lineTo(canvas.width, canvas.height);
+        ctx.lineTo(0, canvas.height);
+        ctx.closePath();
+
+        const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+
+        gradient.addColorStop(0, "rgba(251,146,60,0.35)");
+        gradient.addColorStop(1, "rgba(251,146,60,0)");
+
+        ctx.fillStyle = gradient;
+
+        ctx.fill();
+      }
+
+      // =========================
+      // LIVE DATA
+      // =========================
+
+      function updateData() {
+        let speed = Math.floor(1400 + Math.random() * 120);
+
+        let torque = Math.floor(15 + Math.random() * 10);
+
+        let dcVoltage = Math.floor(530 + Math.random() * 25);
+
+        let dcCurrent = (10 + Math.random() * 5).toFixed(1);
+
+        let temp = Math.floor(42 + Math.random() * 12);
+
+        document.getElementById("speedGauge").innerText = speed + " RPM";
+
+        document.getElementById("torqueGauge").innerText = torque + " Nm";
+
+        document.getElementById("dcVoltage").innerText = dcVoltage;
+
+        document.getElementById("dcCurrent").innerText = dcCurrent;
+
+        document.getElementById("tempValue").innerText = temp;
+
+        // PHASE VALUES
+        document.getElementById("va").innerText = Math.floor(
+          218 + Math.random() * 8,
+        );
+
+        document.getElementById("vb").innerText = Math.floor(
+          218 + Math.random() * 8,
+        );
+
+        document.getElementById("vc").innerText = Math.floor(
+          218 + Math.random() * 8,
+        );
+
+        document.getElementById("ia").innerText = (
+          10 +
+          Math.random() * 2
+        ).toFixed(1);
+
+        document.getElementById("ib").innerText = (
+          10 +
+          Math.random() * 2
+        ).toFixed(1);
+
+        document.getElementById("ic").innerText = (
+          10 +
+          Math.random() * 2
+        ).toFixed(1);
+
+        document.getElementById("freq").innerText =
+          (49 + Math.random()).toFixed(1) + " Hz";
+
+        document.getElementById("eff").innerText =
+          (94 + Math.random() * 2).toFixed(1) + "%";
+
+        document.getElementById("pf").innerText = (
+          0.95 +
+          Math.random() * 0.03
+        ).toFixed(2);
+
+        // NEEDLES
+        let speedDeg = -90 + (speed / 1800) * 180;
+
+        let torqueDeg = -90 + (torque / 30) * 180;
+
+        document.getElementById("speedNeedle").style.transform =
+          `translateX(-50%) rotate(${speedDeg}deg)`;
+
+        document.getElementById("torqueNeedle").style.transform =
+          `translateX(-50%) rotate(${torqueDeg}deg)`;
+
+        // GRAPH UPDATE
+        speedData.push(speed);
+
+        if (speedData.length > 60) {
+          speedData.shift();
+        }
+
+        drawChart();
+      }
+
+      drawChart();
+
+      updateData();
+
+      setInterval(updateData, 1000);
+
+      // RESPONSIVE CANVAS
+      window.addEventListener("resize", () => {
+        canvas.width = canvas.offsetWidth;
+        drawChart();
+      });
+    </script>
+  </body>
+</html>

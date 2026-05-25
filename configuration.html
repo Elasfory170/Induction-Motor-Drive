@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drive Configuration Panel</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+    <style>
+      :root {
+        --bg1: #020617;
+        --bg2: #0f172a;
+        --blue: #2563eb;
+        --blue-glow: rgba(37, 99, 235, 0.4);
+        --cyan: #06b6d4;
+        --cyan-glow: rgba(6, 182, 212, 0.3);
+        --orange: #ea580c;
+        --orange-glow: #fb923c;
+        --green: #10b981;
+        --green-glow: rgba(16, 185, 129, 0.4);
+        --white: #f8fafc;
+        --soft: #94a3b8;
+        --red: #ef4444;
+        --red-glow: rgba(239, 68, 68, 0.4);
+        --card-bg: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.015)
+        );
+        --border-color: rgba(255, 255, 255, 0.07);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background: #020617;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(234, 88, 12, 0.12),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(37, 99, 235, 0.15),
+            transparent 35%
+          ),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+        color: var(--white);
+        padding: 40px 24px;
+        position: relative;
+      }
+
+      /* Animated Perspective Grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.015) 1px,
+            transparent 1px
+          );
+        background-size: 60px 60px;
+        transform: perspective(1000px) rotateX(75deg);
+        opacity: 0.15;
+        animation: gridMove 16s linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes gridMove {
+        from {
+          transform: perspective(1000px) rotateX(75deg) translateY(0px);
+        }
+        to {
+          transform: perspective(1000px) rotateX(75deg) translateY(60px);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(140px);
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .orb-1 {
+        width: 400px;
+        height: 400px;
+        background: var(--orange-glow);
+        top: -100px;
+        left: -100px;
+      }
+      .orb-2 {
+        width: 350px;
+        height: 350px;
+        background: var(--blue);
+        bottom: -50px;
+        right: -50px;
+      }
+
+      .container {
+        width: min(100%, 1240px);
+        margin-inline: auto;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Top Header */
+      .header-area {
+        text-align: center;
+        margin-bottom: 50px;
+        animation: fadeInUp 0.6s ease forwards;
+      }
+      .header-area h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #ffffff, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .header-area h1 em {
+        font-style: normal;
+        color: var(--orange-glow);
+        -webkit-text-fill-color: var(--orange-glow);
+      }
+      .header-area p {
+        color: var(--cyan);
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      /* Section Styling */
+      section {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        padding: 35px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 0.7s ease forwards;
+        transition: 0.35s ease;
+      }
+      section:hover {
+        border-color: rgba(6, 182, 212, 0.2);
+        box-shadow:
+          0 25px 55px rgba(0, 0, 0, 0.4),
+          0 0 30px rgba(6, 182, 212, 0.02);
+      }
+
+      .sec-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding-bottom: 16px;
+        margin-bottom: 28px;
+      }
+      .sec-title i {
+        font-size: 1.6rem;
+        color: var(--orange-glow);
+      }
+      .sec-title h2 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--white);
+      }
+      .sec-title p {
+        font-size: 0.85rem;
+        color: var(--soft);
+        margin-top: 2px;
+        font-weight: 500;
+      }
+
+      /* Grid Layouts */
+      .control-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 24px;
+      }
+
+      /* Control Cards */
+      .ccard {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: 0.3s ease;
+      }
+      .ccard:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .ccard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .ccard-label {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--white);
+      }
+      .ccard-icon {
+        color: var(--soft);
+        font-size: 1.25rem;
+      }
+
+      /* Form Elements & Custom Inputs */
+      .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .ccard input[type="number"],
+      .ccard select {
+        width: 100%;
+        height: 50px;
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        color: var(--white);
+        padding: 0 60px 0 16px; /* Right padding for unit badge */
+        font-size: 1.05rem;
+        font-weight: 700;
+        outline: none;
+        transition: 0.3s;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      .ccard select {
+        cursor: pointer;
+        padding-right: 40px;
+        padding-left: 16px;
+      }
+      .ccard input:focus,
+      .ccard select:focus {
+        border-color: var(--cyan);
+        box-shadow: 0 0 0 4px var(--cyan-glow);
+      }
+      .unit-badge {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--cyan);
+        background: rgba(6, 182, 212, 0.1);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        padding: 4px 8px;
+        border-radius: 8px;
+        pointer-events: none;
+      }
+
+      /* Premium Master Power Button */
+      .master-power-card {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(
+          90deg,
+          rgba(239, 68, 68, 0.06),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-radius: 20px;
+        padding: 25px;
+        transition: 0.4s;
+      }
+      .master-power-card.motor-running {
+        background: linear-gradient(
+          90deg,
+          rgba(16, 185, 129, 0.08),
+          rgba(255, 255, 255, 0.02)
+        );
+        border-color: rgba(16, 185, 129, 0.3);
+      }
+      .power-info h3 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .power-info p {
+        font-size: 0.85rem;
+        color: var(--soft);
+      }
+
+      .power-btn {
+        width: 160px;
+        height: 54px;
+        border: none;
+        border-radius: 16px;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: 0.35s;
+        color: white;
+        background: linear-gradient(135deg, var(--red), #dc2626);
+        box-shadow: 0 8px 20px var(--red-glow);
+      }
+      .power-btn.active {
+        background: linear-gradient(135deg, var(--green), #059669);
+        box-shadow: 0 8px 20px var(--green-glow);
+      }
+      .power-btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.1);
+      }
+
+      /* Segmented Controls (Switches for Modes & Direction) */
+      .segmented-control {
+        display: flex;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 4px;
+        border-radius: 14px;
+        width: 100%;
+        height: 50px;
+      }
+      .seg-btn {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--soft);
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: 0.25s;
+      }
+      .seg-btn.active {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--white);
+      }
+      .segmented-control.cyan-theme .seg-btn.active {
+        background: var(--cyan);
+        color: #000;
+        font-weight: 800;
+        box-shadow: 0 4px 12px var(--cyan-glow);
+      }
+      .segmented-control.orange-theme .seg-btn.active {
+        background: linear-gradient(135deg, var(--orange), var(--orange-glow));
+        color: #fff;
+        font-weight: 800;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+      }
+
+      /* Sliders */
+      .slider-container {
+        width: 100%;
+        margin-top: 10px;
+      }
+      .range-slider {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        outline: none;
+        margin-bottom: 12px;
+      }
+      .range-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--cyan);
+        cursor: pointer;
+        box-shadow: 0 0 10px var(--cyan);
+        transition: 0.15s;
+      }
+      .range-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+      }
+      .slider-vals {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: var(--soft);
+        font-weight: 600;
+      }
+
+      /* Select dropdown arrow replacement for styling */
+      .select-container {
+        position: relative;
+        width: 100%;
+      }
+      .select-container::after {
+        content: "\ea5f";
+        font-family: "tabler-icons";
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--soft);
+        pointer-events: none;
+        font-size: 1.1rem;
+      }
+
+      /* Bottom Submit Action Bar */
+      .action-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+        margin-top: 20px;
+        animation: fadeInUp 0.8s ease forwards;
+      }
+      .btn-secondary {
+        height: 56px;
+        padding-inline: 26px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        color: var(--soft);
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--white);
+      }
+
+      .btn-primary {
+        height: 56px;
+        padding-inline: 36px;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        border: none;
+        border-radius: 16px;
+        color: white;
+        font-size: 0.95rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.35s;
+        box-shadow: 0 10px 25px var(--blue-glow);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 30px rgba(37, 99, 235, 0.45);
+      }
+
+      @media (max-width: 768px) {
+        .master-power-card {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+        .action-bar {
+          flex-direction: column;
+        }
+        .action-bar button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      /* Customizing the scrollbar for your dark theme */
+
+      /* The width of the entire scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      /* The background track of the scrollbar */
+      ::-webkit-scrollbar-track {
+        background: #020617; /* Matches your --bg1 root variable */
+      }
+
+      /* The draggable handle of the scrollbar */
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b; /* A subtle dark blue-gray */
+        border-radius: 5px;
+        border: 2px solid #020617; /* Padding inside the track */
+      }
+
+      /* Hover effect for the handle to improve usability */
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155; /* Slightly lighter shade on hover */
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+      <header class="header-area">
+        <h1>VFD & FOC <em>Configuration</em></h1>
+        <p>Drive Control & Algorithm Parameters</p>
+      </header>
+
+      <section>
+        <div class="sec-title">
+          <i class="ti ti-power"></i>
+          <div>
+            <h2>Core Operation & Control State</h2>
+            <p>
+              Define immediate motor state, target speed, and active processing
+              algorithm.
+            </p>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="master-power-card" id="power-card">
+            <div class="power-info">
+              <h3 id="power-status-lbl">Motor is currently STOPPED (OFF)</h3>
+              <p>
+                Main electronic interlock for inverter power stage injection.
+              </p>
+            </div>
+            <button
+              class="power-btn"
+              id="btn-power-toggle"
+              onclick="toggleMotorPower()"
+            >
+              <i class="ti ti-player-play-solid" id="power-icon"></i>
+              <span id="power-btn-txt">START MOTOR</span>
+            </button>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Control Algorithm (Mode)</span>
+              <i class="ti ti-settings-automation ccard-icon"></i>
+            </div>
+            <div class="segmented-control cyan-theme">
+              <button
+                class="seg-btn active"
+                id="mode-vfd"
+                onclick="setControlMode('VFD')"
+              >
+                V/f (VFD)
+              </button>
+              <button
+                class="seg-btn"
+                id="mode-foc"
+                onclick="setControlMode('FOC')"
+              >
+                FOC (Vector)
+              </button>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Rotor Direction</span>
+              <i class="ti ti-rotate-clockwise-2 ccard-icon"></i>
+            </div>
+            <div class="segmented-control orange-theme">
+              <button
+                class="seg-btn active"
+                id="dir-fwd"
+                onclick="setDirection('FWD')"
+              >
+                <i class="ti ti-arrow-forward-up"></i> FWD
+              </button>
+              <button
+                class="seg-btn"
+                id="dir-rev"
+                onclick="setDirection('REV')"
+              >
+                REV <i class="ti ti-arrow-back-up"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Target Speed Setpoint</span>
+              <i class="ti ti-gauge ccard-icon"></i>
+            </div>
+            <div class="input-wrapper" style="margin-bottom: 12px">
+              <input
+                type="number"
+                id="num-speed"
+                value="1000"
+                min="0"
+                max="3000"
+                oninput="syncSpeed(this.value, 'slider')"
+              />
+              <span class="unit-badge">RPM</span>
+            </div>
+            <div class="slider-container">
+              <input
+                type="range"
+                id="slide-speed"
+                class="range-slider"
+                min="0"
+                max="3000"
+                value="1000"
+                oninput="syncSpeed(this.value, 'num')"
+              />
+              <div class="slider-vals">
+                <span>0 RPM</span><span>3000 RPM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-title">
+          <i class="ti ti-trending-up"></i>
+          <div>
+            <h2>Motion Ramps & Protection Limits</h2>
+            <p>
+              Configure dynamic current boundaries, acceleration, and
+              deceleration profiles.
+            </p>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Max Current Limit</span>
+              <i
+                class="ti ti-shield-half ccard-icon"
+                style="color: var(--red)"
+              ></i>
+            </div>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="cfg-max-current"
+                value="8.5"
+                step="0.1"
+              />
+              <span
+                class="unit-badge"
+                style="
+                  color: var(--red);
+                  background: rgba(239, 68, 68, 0.1);
+                  border-color: rgba(239, 68, 68, 0.2);
+                "
+                >Amp</span
+              >
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Acceleration Time</span>
+              <i class="ti ti-player-track-forward ccard-icon"></i>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="cfg-accel-time" value="3.0" step="0.1" />
+              <span class="unit-badge">Sec</span>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Deceleration Time</span>
+              <i class="ti ti-player-track-prev ccard-icon"></i>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="cfg-decel-time" value="4.5" step="0.1" />
+              <span class="unit-badge">Sec</span>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Max Stop Time Limit</span>
+              <i class="ti ti-hourglass ccard-icon"></i>
+            </div>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="cfg-max-stop-time"
+                value="12.0"
+                step="0.5"
+              />
+              <span class="unit-badge">Sec</span>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Speed Ramp Profile</span>
+              <i class="ti ti-chart-line ccard-icon"></i>
+            </div>
+            <div class="select-container">
+              <select id="cfg-ramp-type">
+                <option value="linear">Linear Ramp</option>
+                <option value="scurve_soft">Soft S-Curve</option>
+                <option value="scurve_hard">Jerk-Limited S-Curve</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Stop Method</span>
+              <i class="ti ti-barrier-block ccard-icon"></i>
+            </div>
+            <div class="select-container">
+              <select id="cfg-stop-type">
+                <option value="ramp">Ramp to Stop</option>
+                <option value="coast">Coast to Stop</option>
+                <option value="dc_brake">DC Injection Braking</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-title">
+          <i class="ti ti-adjustments-bolt"></i>
+          <div>
+            <h2>Advanced Tuning & Carrier Frequency</h2>
+            <p>
+              Internal variables for signal processing and Space Vector PWM
+              generation.
+            </p>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">PWM Carrier Frequency</span>
+              <i class="ti ti-wave-sine ccard-icon"></i>
+            </div>
+            <div class="select-container">
+              <select id="cfg-pwm-freq">
+                <option value="4">4.0 kHz (Low Thermal Loss)</option>
+                <option value="8" selected>
+                  8.0 kHz (Standard Recommended)
+                </option>
+                <option value="12">12.0 kHz (Low Acoustic Noise)</option>
+                <option value="16">16.0 kHz (High Frequency)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label"
+                >Speed Controller - Proportional (Kp)</span
+              >
+              <i class="ti ti-math-function ccard-icon"></i>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="cfg-kp-speed" value="2.45" step="0.01" />
+              <span class="unit-badge">Gain</span>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Speed Controller - Integral (Ki)</span>
+              <i class="ti ti-math-function ccard-icon"></i>
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="cfg-ki-speed" value="0.12" step="0.01" />
+              <span class="unit-badge">Gain</span>
+            </div>
+          </div>
+
+          <div class="ccard">
+            <div class="ccard-header">
+              <span class="ccard-label">Max Torque Limit</span>
+              <i class="ti ti-weight ccard-icon"></i>
+            </div>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="cfg-torque-limit"
+                value="150"
+                min="50"
+                max="200"
+              />
+              <span class="unit-badge">%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="action-bar">
+        <button class="btn-secondary" onclick="resetToDefaults()">
+          Restore Factory Defaults
+        </button>
+        <button class="btn-primary" onclick="uploadConfiguration()">
+          <i class="ti ti-cloud-upload"></i> Upload Configuration to Drive
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let isRunning = false;
+      let activeControlMode = "VFD";
+      let activeDirection = "FWD";
+
+      /* ── Beautiful Toast Alert System ── */
+      let toastTimer;
+      function notify(msg, type = "green") {
+        let t = document.getElementById("toast");
+        if (!t) {
+          t = document.createElement("div");
+          t.id = "toast";
+          Object.assign(t.style, {
+            position: "fixed",
+            bottom: "40px",
+            right: "40px",
+            zIndex: "10000",
+            padding: "16px 28px",
+            borderRadius: "16px",
+            fontWeight: "700",
+            backdropFilter: "blur(25px)",
+            border: "1px solid rgba(255,255,255,0.1)",
+            transition: "all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+            transform: "translateY(30px)",
+            opacity: "0",
+            boxShadow: "0 20px 40px rgba(0,0,0,0.5)",
+          });
+          document.body.appendChild(t);
+        }
+        const profiles = {
+          green: ["rgba(16,185,129,0.15)", "rgba(16,185,129,0.4)", "#10b981"],
+          orange: ["rgba(234,88,12,0.15)", "rgba(234,88,12,0.4)", "#fb923c"],
+          cyan: ["rgba(6,182,212,0.15)", "rgba(6,182,212,0.4)", "#06b6d4"],
+          red: ["rgba(239,68,68,0.15)", "rgba(239,68,68,0.4)", "#ef4444"],
+        };
+        const [bg, border, txt] = profiles[type] || profiles.green;
+        t.style.background = bg;
+        t.style.borderColor = border;
+        t.style.color = txt;
+        t.innerHTML = `<div style="display:flex; align-items:center; gap:8px;"><i class="ti ti-info-circle"></i> ${msg}</div>`;
+        t.style.transform = "translateY(0)";
+        t.style.opacity = "1";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.style.transform = "translateY(30px)";
+          t.style.opacity = "0";
+        }, 3500);
+      }
+
+      /* ── Motor Power Toggle ── */
+      function toggleMotorPower() {
+        isRunning = !isRunning;
+        const card = document.getElementById("power-card");
+        const btn = document.getElementById("btn-power-toggle");
+        const icon = document.getElementById("power-icon");
+        const txt = document.getElementById("power-btn-txt");
+        const statusLbl = document.getElementById("power-status-lbl");
+
+        if (isRunning) {
+          card.classList.add("motor-running");
+          btn.className = "power-btn active";
+          icon.className = "ti ti-player-stop-solid";
+          txt.textContent = "STOP MOTOR";
+          statusLbl.textContent = "Motor is RUNNING (ON)";
+          statusLbl.style.color = "var(--green)";
+          notify("Run command successfully transmitted to inverter.", "green");
+        } else {
+          card.classList.remove("motor-running");
+          btn.className = "power-btn";
+          icon.className = "ti ti-player-play-solid";
+          txt.textContent = "START MOTOR";
+          statusLbl.textContent = "Motor is currently STOPPED (OFF)";
+          statusLbl.style.color = "var(--white)";
+          notify(
+            "Stop protocol initiated. Inverter power stage disabled.",
+            "red",
+          );
+        }
+      }
+
+      /* ── Control Mode Switch (VFD / FOC) ── */
+      function setControlMode(mode) {
+        activeControlMode = mode;
+        document
+          .getElementById("mode-vfd")
+          .classList.toggle("active", mode === "VFD");
+        document
+          .getElementById("mode-foc")
+          .classList.toggle("active", mode === "FOC");
+
+        if (mode === "FOC") {
+          notify(
+            "Switched to Field Oriented Control (FOC) - Vector transforms active.",
+            "cyan",
+          );
+        } else {
+          notify("Switched to Standard Open-Loop V/f Control.", "orange");
+        }
+      }
+
+      /* ── Direction Switch ── */
+      function setDirection(dir) {
+        activeDirection = dir;
+        document
+          .getElementById("dir-fwd")
+          .classList.toggle("active", dir === "FWD");
+        document
+          .getElementById("dir-rev")
+          .classList.toggle("active", dir === "REV");
+        notify(
+          `Phase sequence successfully updated to: ${dir === "FWD" ? "Forward (U-V-W)" : "Reverse (U-W-V)"}`,
+          "orange",
+        );
+      }
+
+      /* ── Synchronize Speed Input and Slider ── */
+      function syncSpeed(val, target) {
+        if (val < 0) val = 0;
+        if (val > 3000) val = 3000;
+
+        if (target === "slider") {
+          document.getElementById("slide-speed").value = val;
+        } else {
+          document.getElementById("num-speed").value = val;
+        }
+      }
+
+      /* ── Reset to Factory Defaults ── */
+      function resetToDefaults() {
+        document.getElementById("num-speed").value = 1000;
+        document.getElementById("slide-speed").value = 1000;
+        document.getElementById("cfg-max-current").value = 8.5;
+        document.getElementById("cfg-accel-time").value = 3.0;
+        document.getElementById("cfg-decel-time").value = 4.5;
+        document.getElementById("cfg-max-stop-time").value = 12.0;
+        document.getElementById("cfg-ramp-type").value = "linear";
+        document.getElementById("cfg-stop-type").value = "ramp";
+        document.getElementById("cfg-pwm-freq").value = "8";
+        document.getElementById("cfg-kp-speed").value = 2.45;
+        document.getElementById("cfg-ki-speed").value = 0.12;
+        document.getElementById("cfg-torque-limit").value = 150;
+
+        if (isRunning) toggleMotorPower();
+        setControlMode("VFD");
+        setDirection("FWD");
+        notify("Standard factory parameters successfully restored.", "orange");
+      }
+
+      /* ── Dump and Upload Configuration ── */
+      function uploadConfiguration() {
+        const payload = {
+          motor_running: isRunning,
+          control_algorithm: activeControlMode,
+          direction: activeDirection,
+          speed_setpoint_rpm: parseInt(
+            document.getElementById("num-speed").value,
+          ),
+          max_current_limit_amps: parseFloat(
+            document.getElementById("cfg-max-current").value,
+          ),
+          acceleration_time_sec: parseFloat(
+            document.getElementById("cfg-accel-time").value,
+          ),
+          deceleration_time_sec: parseFloat(
+            document.getElementById("cfg-decel-time").value,
+          ),
+          max_stop_time_sec: parseFloat(
+            document.getElementById("cfg-max-stop-time").value,
+          ),
+          ramp_profile: document.getElementById("cfg-ramp-type").value,
+          stop_behavior: document.getElementById("cfg-stop-type").value,
+          switching_carrier_freq_khz: parseInt(
+            document.getElementById("cfg-pwm-freq").value,
+          ),
+          pid_parameters: {
+            kp_speed: parseFloat(document.getElementById("cfg-kp-speed").value),
+            ki_speed: parseFloat(document.getElementById("cfg-ki-speed").value),
+          },
+          torque_limit_pct: parseInt(
+            document.getElementById("cfg-torque-limit").value,
+          ),
+        };
+
+        console.log(
+          "Uploading structural config via Web API Matrix...",
+          payload,
+        );
+        notify(
+          "🚀 Configuration payload compiled and sent to Drive MCU.",
+          "cyan",
+        );
+      }
+    </script>
+  </body>
+</html>
