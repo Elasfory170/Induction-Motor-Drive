@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Drive Calibration</title>
+    <title>Drive Calibration Dashboard</title>
 
     <link
       rel="stylesheet"
@@ -14,17 +14,18 @@
       :root {
         --bg1: #020617;
         --bg2: #0f172a;
-
         --blue: #2563eb;
         --cyan: #06b6d4;
-
-        --orange: #ea580c;
-        --orange-glow: #fb923c;
-
         --green: #10b981;
-
+        --green-dark: #059669;
+        --orange: #ea580c;
+        --orange-light: #fb923c;
+        --yellow: #f59e0b;
         --white: #f8fafc;
         --soft: #94a3b8;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --card-border: rgba(255, 255, 255, 0.07);
+        --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       }
 
       * {
@@ -35,28 +36,17 @@
 
       html,
       body {
-        background: #020617;
+        overflow-x: hidden;
       }
 
       body {
         min-height: 100vh;
-        overflow-x: hidden;
-
-        font-family:
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Roboto,
-          Helvetica,
-          Arial,
-          sans-serif;
-
+        font-family: "Segoe UI", sans-serif;
         background:
           radial-gradient(
             circle at top left,
-            rgba(234, 88, 12, 0.14),
-            transparent 28%
+            rgba(234, 88, 12, 0.12),
+            transparent 30%
           ),
           radial-gradient(
             circle at bottom right,
@@ -64,493 +54,492 @@
             transparent 30%
           ),
           linear-gradient(135deg, var(--bg1), var(--bg2));
-
         color: var(--white);
-
-        padding: 30px 24px 60px;
-
-        position: relative;
-      }
-
-      /* ===== Animated Grid ===== */
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-
-        background-size: 55px 55px;
-
-        transform: perspective(900px) rotateX(70deg);
-
-        opacity: 0.18;
-
-        animation: gridMove 14s linear infinite;
-
-        pointer-events: none;
-      }
-
-      @keyframes gridMove {
-        from {
-          transform: perspective(900px) rotateX(70deg) translateY(0px);
-        }
-
-        to {
-          transform: perspective(900px) rotateX(70deg) translateY(55px);
-        }
-      }
-
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(25px);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .orb {
-        position: fixed;
-        border-radius: 50%;
-        filter: blur(120px);
-        opacity: 0.18;
-        pointer-events: none;
-      }
-
-      .orb-orange {
-        width: 380px;
-        height: 380px;
-
-        background: var(--orange-glow);
-
-        top: -120px;
-        right: -100px;
-      }
-
-      .orb-blue {
-        width: 320px;
-        height: 320px;
-
-        background: var(--blue);
-
-        bottom: -100px;
-        left: -100px;
+        padding: 40px 16px;
       }
 
       .container {
-        width: min(100%, 1200px);
-        margin-inline: auto;
-
-        position: relative;
-        z-index: 10;
-      }
-
-      /* ===== Header ===== */
-
-      .top-badge-wrap {
-        display: flex;
-        justify-content: center;
-
-        margin-bottom: 25px;
-
-        animation: fadeInUp 0.8s ease forwards;
-      }
-
-      .v-badge {
-        font-size: 12px;
-        font-weight: 800;
-
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-
-        color: var(--orange-glow);
-
-        background: rgba(251, 146, 60, 0.1);
-
-        border: 1px solid rgba(251, 146, 60, 0.25);
-
-        padding: 8px 16px;
-
-        border-radius: 999px;
-
-        backdrop-filter: blur(12px);
-
-        box-shadow: 0 10px 25px rgba(251, 146, 60, 0.08);
+        width: min(100%, 1450px);
+        margin: auto;
       }
 
       .header {
         text-align: center;
-
-        margin-bottom: 55px;
-        padding-top: 10px;
-
-        animation: fadeInUp 0.8s ease forwards;
+        margin-bottom: 40px;
       }
 
       .header h1 {
-        font-size: clamp(2.8rem, 7vw, 5rem);
-
+        font-size: clamp(2.3rem, 5vw, 4rem);
         font-weight: 900;
-
-        letter-spacing: -2px;
-
-        margin-bottom: 16px;
-
-        background: linear-gradient(135deg, #ffffff, #94a3b8);
-
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #fff, #94a3b8);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
       }
 
-      .header h1 em {
+      .header em {
         font-style: normal;
-
-        color: var(--orange-glow);
-
-        -webkit-text-fill-color: var(--orange-glow);
-
-        text-shadow: 0 0 20px rgba(251, 146, 60, 0.3);
+        background: linear-gradient(135deg, var(--orange-light), var(--yellow));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
 
       .header p {
-        color: var(--orange-glow);
-
-        font-size: 0.95rem;
-        font-weight: 700;
-
-        letter-spacing: 2.5px;
-
+        color: var(--cyan);
         text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        font-weight: 700;
       }
-
-      /* ===== Section ===== */
 
       section {
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.05),
-          rgba(255, 255, 255, 0.02)
-        );
-
-        border: 1px solid rgba(255, 255, 255, 0.07);
-
-        border-radius: 32px;
-
-        padding: 40px;
-
-        margin-bottom: 35px;
-
-        backdrop-filter: blur(20px);
-
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
-
-        animation: fadeInUp 0.8s ease forwards;
-
-        transition: 0.35s;
-      }
-
-      section:hover {
-        border-color: rgba(251, 146, 60, 0.16);
-
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid var(--card-border);
+        border-radius: 28px;
+        padding: 32px;
+        margin-bottom: 26px;
+        backdrop-filter: blur(18px);
         box-shadow:
-          0 30px 60px rgba(0, 0, 0, 0.45),
-          0 0 35px rgba(251, 146, 60, 0.05);
+          0 10px 40px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.03);
       }
 
       .sec-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-
-        padding-bottom: 16px;
-
-        margin-bottom: 30px;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       }
 
-      section h2 {
-        display: flex;
-        align-items: center;
-
-        font-size: 1.45rem;
+      .sec-header h2 {
+        font-size: 1.4rem;
         font-weight: 800;
-
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .sec-icon {
-        margin-right: 12px;
-
-        font-size: 1.6rem;
-
-        color: var(--cyan);
       }
 
       .sec-desc {
         display: block;
-
-        margin-top: 6px;
-
-        font-size: 0.92rem;
-
+        margin-top: 5px;
         color: var(--soft);
+        font-size: 0.88rem;
       }
 
-      /* ===== Edit Button ===== */
-
-      .en-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-
-        padding: 11px 20px;
-
-        border-radius: 14px;
-
-        border: 1px solid rgba(251, 146, 60, 0.3);
-
-        background: rgba(251, 146, 60, 0.12);
-
-        color: var(--orange-glow);
-
-        cursor: pointer;
-
-        font-size: 0.92rem;
-        font-weight: 800;
-
-        transition: 0.3s;
-      }
-
-      .en-btn:hover {
-        transform: translateY(-3px);
-
-        background: rgba(251, 146, 60, 0.18);
-
-        box-shadow: 0 12px 25px rgba(251, 146, 60, 0.15);
-      }
-
-      /* ===== Cards Grid ===== */
-
-      .motor-spec-grid {
+      .motor-spec-grid,
+      .results-grid {
         display: grid;
-
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-
-        gap: 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
       }
 
       .grp-lbl {
-        grid-column: 1 / -1;
-
-        font-size: 0.9rem;
-        font-weight: 800;
-
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
         color: var(--cyan);
-
+        font-size: 0.84rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 2px;
-
-        padding-top: 14px;
-
-        border-top: 1px dashed rgba(255, 255, 255, 0.08);
+        letter-spacing: 1px;
       }
 
-      .grp-lbl:first-child {
-        border-top: none;
-        padding-top: 0;
+      .grp-lbl::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(6, 182, 212, 0.14);
       }
 
-      .spec-card {
-        position: relative;
-
-        overflow: hidden;
-
-        padding: 22px;
-
-        border-radius: 26px;
-
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.04),
-          rgba(255, 255, 255, 0.015)
-        );
-
-        border: 1px solid rgba(255, 255, 255, 0.06);
-
-        transition: 0.35s;
+      .spec-card,
+      .result-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        padding: 18px;
+        transition: var(--transition);
       }
 
-      .spec-card:hover {
-        transform: translateY(-6px);
-
-        border-color: rgba(251, 146, 60, 0.22);
-
-        box-shadow:
-          0 18px 35px rgba(0, 0, 0, 0.35),
-          0 0 20px rgba(251, 146, 60, 0.05);
+      .spec-card:hover,
+      .result-card:hover {
+        transform: translateY(-3px);
       }
 
       .spec-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
-
-        margin-bottom: 18px;
+        margin-bottom: 12px;
       }
 
       .spec-label {
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         font-weight: 700;
       }
 
       .spec-unit {
-        font-size: 0.72rem;
+        background: rgba(251, 146, 60, 0.1);
+        color: var(--orange-light);
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 0.75rem;
         font-weight: 800;
-
-        color: var(--orange-glow);
-
-        padding: 6px 10px;
-
-        border-radius: 999px;
-
-        background: rgba(251, 146, 60, 0.08);
-
-        border: 1px solid rgba(251, 146, 60, 0.15);
       }
 
       .spec-card input {
         width: 100%;
-        height: 56px;
-
-        border-radius: 16px;
-
+        height: 50px;
+        border-radius: 12px;
         border: 1px solid rgba(255, 255, 255, 0.08);
-
-        background: rgba(255, 255, 255, 0.03);
-
+        background: rgba(0, 0, 0, 0.22);
         color: white;
-
-        padding-inline: 16px;
-
-        font-size: 1.08rem;
+        padding-inline: 14px;
+        font-size: 1rem;
         font-weight: 700;
-
         outline: none;
+        transition: var(--transition);
+      }
 
-        transition: 0.3s;
+      .spec-card input::-webkit-inner-spin-button,
+      .spec-card input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      .spec-card input[type="number"] {
+        -moz-appearance: textfield;
       }
 
       .spec-card input:focus {
-        border-color: var(--orange-glow);
-
-        box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.1);
+        border-color: var(--blue);
+        box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
       }
 
       .spec-card input:disabled {
         opacity: 0.55;
-
         cursor: not-allowed;
+        background: rgba(0, 0, 0, 0.35);
       }
 
-      /* ===== Save Button ===== */
+      .auto-filled {
+        border-color: rgba(16, 185, 129, 0.45) !important;
+        background: rgba(16, 185, 129, 0.08) !important;
+      }
 
-      .save-area {
+      .btn-row,
+      .cfm-left,
+      .result-actions {
         display: flex;
-        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
 
-        margin-top: 35px;
+      button {
+        border: none;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 800;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+
+      .tool-btn,
+      .save-btn,
+      .accept-btn,
+      .en-btn,
+      .tune-btn-inline {
+        height: 50px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding-inline: 22px;
+        color: white;
+      }
+
+      .tool-btn {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .tool-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
       }
 
       .save-btn {
-        height: 60px;
+        background: linear-gradient(135deg, var(--green), var(--green-dark));
+      }
 
-        padding-inline: 34px;
+      .accept-btn {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+      }
 
-        border: none;
+      .tune-btn-inline {
+        background: linear-gradient(135deg, var(--orange), #c2410c);
+      }
 
-        border-radius: 20px;
+      .en-btn {
+        background: rgba(251, 146, 60, 0.1);
+        border: 1px solid rgba(251, 146, 60, 0.2);
+        color: var(--orange-light);
+      }
 
-        cursor: pointer;
+      .en-btn.open {
+        background: rgba(16, 185, 129, 0.12);
+        border-color: rgba(16, 185, 129, 0.2);
+        color: var(--green);
+      }
 
-        background: linear-gradient(135deg, var(--blue), var(--cyan));
+      .cfm-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 26px;
+        gap: 14px;
+      }
 
-        color: white;
+      /* ===== التعديل الأساسي للأنيميشن هنا ===== */
+      /* ضفنا خاصية transition في حالة الـ default عشان تشتغل في الاختفاء */
+      .tune-progress,
+      .tune-log,
+      .results-section {
+        display: none;
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+        filter: blur(6px);
+        pointer-events: none;
+        will-change: transform, opacity;
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.45s ease;
+      }
 
-        font-size: 1rem;
+      .tune-progress {
+        margin-top: 20px;
+        overflow: hidden;
+      }
+
+      .tune-log {
+        width: 100%;
+        margin-top: 20px;
+        background: #010816;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 18px;
+        font-family: Consolas, monospace;
+        font-size: 0.84rem;
+        overflow-y: auto;
+        max-height: 260px;
+        word-break: break-word;
+      }
+
+      .results-section {
+        margin-top: 34px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      /* visible state */
+      .tune-progress.visible,
+      .tune-log.visible,
+      .results-section.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+        pointer-events: auto;
+      }
+      /* ===================================================== */
+
+      .progress-bar {
+        margin-top: 12px;
+        width: 100%;
+        height: 10px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--orange), var(--yellow));
+        transition: width 0.35s ease;
+      }
+
+      .tune-log p {
+        margin-bottom: 10px;
+        color: #10b981;
+        line-height: 1.7;
+      }
+
+      .result-card {
+        background: rgba(6, 182, 212, 0.05);
+        border: 1px solid rgba(6, 182, 212, 0.14);
+        animation: smoothCardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .result-label {
+        color: var(--cyan);
+        font-size: 0.8rem;
         font-weight: 800;
-
         letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
 
+      .result-value {
+        font-size: 2rem;
+        font-weight: 900;
+      }
+
+      .result-unit {
+        margin-top: 4px;
+        color: var(--soft);
+      }
+
+      .notice {
+        display: none;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: rgba(245, 158, 11, 0.08);
+        border: 1px solid rgba(245, 158, 11, 0.2);
+        color: var(--yellow);
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .notice.visible {
+        display: flex;
+      }
+
+      .result-actions {
+        margin-top: 24px;
+      }
+
+      .toast-container {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 9999;
+      }
+
+      .toast {
+        min-width: 320px;
+        padding: 16px 20px;
+        border-radius: 18px;
+        backdrop-filter: blur(14px);
         display: flex;
         align-items: center;
-        gap: 10px;
-
-        transition: 0.35s;
+        gap: 12px;
+        font-weight: 800;
+        transform: translateX(120%);
+        opacity: 0;
+        transition: 0.45s;
       }
 
-      .save-btn:hover {
-        transform: translateY(-5px);
-
-        box-shadow:
-          0 18px 35px rgba(37, 99, 235, 0.3),
-          0 0 25px rgba(37, 99, 235, 0.15);
+      .toast.success {
+        background: rgba(16, 185, 129, 0.16);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #10b981;
       }
 
-      /* ===== Responsive ===== */
+      .toast.info {
+        background: rgba(6, 182, 212, 0.16);
+        border: 1px solid rgba(6, 182, 212, 0.3);
+        color: #06b6d4;
+      }
 
-      @media (max-width: 700px) {
-        body {
-          padding-inline: 16px;
+      .toast.warning {
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.26);
+        color: #f59e0b;
+      }
+
+      .toast.show {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      @keyframes smoothCardIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.97);
+          filter: blur(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .motor-spec-grid,
+        .results-grid {
+          grid-template-columns: 1fr;
         }
 
-        section {
-          padding: 24px;
-          border-radius: 26px;
-        }
-
-        .sec-header {
+        .sec-header,
+        .cfm-row {
           flex-direction: column;
-          align-items: flex-start;
-          gap: 20px;
+          align-items: stretch;
         }
 
-        .save-area {
-          justify-content: stretch;
-        }
-
-        .save-btn {
+        .tool-btn,
+        .save-btn,
+        .accept-btn,
+        .en-btn,
+        .tune-btn-inline {
           width: 100%;
-          justify-content: center;
+        }
+
+        .toast {
+          min-width: unset;
+          width: calc(100vw - 40px);
         }
       }
-
-      /* ===== Scrollbar ===== */
 
       ::-webkit-scrollbar {
         width: 10px;
       }
-
       ::-webkit-scrollbar-track {
         background: #020617;
       }
-
       ::-webkit-scrollbar-thumb {
         background: #1e293b;
-
         border-radius: 5px;
-
         border: 2px solid #020617;
       }
-
       ::-webkit-scrollbar-thumb:hover {
         background: #334155;
       }
@@ -558,117 +547,478 @@
   </head>
 
   <body>
-    <div class="orb orb-orange"></div>
-    <div class="orb orb-blue"></div>
-
     <div class="container">
-      <div class="top-badge-wrap">
-        <span class="v-badge">VFD Calibration</span>
-      </div>
-
       <header class="header">
         <h1>Drive <em>Calibration</em></h1>
-
         <p>Motor Configuration & Auto Tuning Interface</p>
       </header>
 
       <section>
         <div class="sec-header">
           <div>
-            <h2>
-              <span class="sec-icon">
-                <i class="ti ti-cpu"></i>
-              </span>
-
-              Motor Nameplate Parameters
-            </h2>
-
-            <span class="sec-desc">
-              Enter values from nameplate — enable edit to modify
-            </span>
+            <h2>Motor Nameplate Parameters</h2>
+            <span class="sec-desc">Complete motor and drive configuration</span>
           </div>
 
-          <button class="en-btn">
-            <i class="ti ti-lock-open"></i>
+          <div class="btn-row">
+            <button
+              class="tool-btn"
+              onclick="document.getElementById('importFile').click()"
+            >
+              <i class="ti ti-file-import"></i>
+              Import Profile
+            </button>
 
-            Enable Edit
-          </button>
+            <button class="tool-btn" onclick="exportProfile()">
+              <i class="ti ti-file-export"></i>
+              Export Profile
+            </button>
+
+            <button class="en-btn open" id="en-btn" onclick="toggleEdit()">
+              <i class="ti ti-lock-open" id="en-icon"></i>
+              <span id="en-txt">Disable Edit</span>
+            </button>
+          </div>
+
+          <input type="file" id="importFile" accept=".json" hidden />
         </div>
 
-        <div class="motor-spec-grid">
-          <div class="grp-lbl">Electrical Group</div>
+        <div class="motor-spec-grid" id="spec-grid">
+          <div class="grp-lbl">Electrical Parameters</div>
 
           <div class="spec-card">
             <div class="spec-top">
-              <span class="spec-label">Voltage</span>
-
+              <span class="spec-label">Rated Voltage</span>
               <span class="spec-unit">V</span>
             </div>
-
-            <input type="number" value="400" />
+            <input type="number" id="f-voltage" value="400" />
           </div>
 
           <div class="spec-card">
             <div class="spec-top">
               <span class="spec-label">Rated Current</span>
-
               <span class="spec-unit">A</span>
             </div>
-
-            <input type="number" value="5.2" />
+            <input type="number" id="f-current" value="5.2" step="0.1" />
           </div>
 
           <div class="spec-card">
             <div class="spec-top">
               <span class="spec-label">Frequency</span>
-
               <span class="spec-unit">Hz</span>
             </div>
+            <input type="number" id="f-freq" value="50" />
+          </div>
 
-            <input type="number" value="50" />
+          <div class="grp-lbl">Identified Parameters</div>
+
+          <div class="spec-card">
+            <div class="spec-top">
+              <span class="spec-label">Stator Resistance</span>
+              <span class="spec-unit">Ω</span>
+            </div>
+            <input type="number" id="f-rs" placeholder="—" step="0.001" />
           </div>
 
           <div class="spec-card">
             <div class="spec-top">
-              <span class="spec-label">Power</span>
-
-              <span class="spec-unit">kW</span>
+              <span class="spec-label">Rotor Resistance</span>
+              <span class="spec-unit">Ω</span>
             </div>
-
-            <input type="number" value="2.2" />
-          </div>
-
-          <div class="grp-lbl">Mechanical Group</div>
-
-          <div class="spec-card">
-            <div class="spec-top">
-              <span class="spec-label">Rated Speed</span>
-
-              <span class="spec-unit">RPM</span>
-            </div>
-
-            <input type="number" value="1450" />
+            <input type="number" id="f-rr" placeholder="—" step="0.001" />
           </div>
 
           <div class="spec-card">
             <div class="spec-top">
-              <span class="spec-label">Poles</span>
-
-              <span class="spec-unit">—</span>
+              <span class="spec-label">Magnetizing Current</span>
+              <span class="spec-unit">A</span>
             </div>
-
-            <input type="number" value="4" />
+            <input type="number" id="f-imag" placeholder="—" step="0.01" />
           </div>
         </div>
 
-        <div class="save-area">
-          <button class="save-btn">
-            <i class="ti ti-device-floppy"></i>
+        <div class="cfm-row">
+          <div class="cfm-left">
+            <button class="tool-btn" onclick="resetDefaults()">
+              <i class="ti ti-refresh"></i>
+              Reset Defaults
+            </button>
+          </div>
 
-            Save Configuration
+          <button class="save-btn" id="upload-btn" onclick="saveAndUpload()">
+            <i class="ti ti-upload"></i>
+            Upload Parameters To Drive
           </button>
         </div>
       </section>
+
+      <section>
+        <div class="sec-header">
+          <div>
+            <h2>Auto Tune</h2>
+            <span class="sec-desc"
+              >Automatic motor identification and optimization</span
+            >
+          </div>
+
+          <button class="tune-btn-inline" id="tune-btn" onclick="startTune()">
+            <i class="ti ti-player-play"></i>
+            Start Auto Tune
+          </button>
+        </div>
+
+        <div class="auto-tune-box">
+          <div class="tune-progress" id="pb-block">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.84rem;
+                font-weight: 700;
+              "
+            >
+              <span id="pb-step" style="color: var(--soft)"
+                >Initializing...</span
+              >
+              <span id="pb-pct" style="color: var(--orange-light)">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="pb-fill"></div>
+            </div>
+          </div>
+
+          <div class="tune-log" id="tlog"></div>
+        </div>
+
+        <div class="results-section" id="results-section">
+          <div class="results-grid" id="rgrid"></div>
+
+          <div class="notice" id="accept-notice">
+            <i class="ti ti-info-circle"></i>
+            Review the identified values and apply them to the parameter list.
+          </div>
+
+          <div class="result-actions">
+            <button class="accept-btn" onclick="acceptTuneValues()">
+              <i class="ti ti-check"></i>
+              Accept & Apply Values
+            </button>
+
+            <button class="tool-btn" onclick="rejectTuneValues()">
+              <i class="ti ti-x"></i>
+              Discard Results
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+      let editing = true;
+      let tuning = false;
+      let pendingTuneRes = null;
+
+      const inputs = document.querySelectorAll("#spec-grid input");
+
+      inputs.forEach((input) => {
+        input.addEventListener("input", () => {
+          input.classList.remove("auto-filled");
+        });
+      });
+
+      /* ── helpers ── */
+      function showVisible(el) {
+        el.style.display = "block";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => el.classList.add("visible"));
+        });
+      }
+
+      /* تم التعديل هنا لضمان اختفاء العنصر بشكل كامل بعد تلاشيه */
+      function hideVisible(el, afterMs = 450) {
+        el.classList.remove("visible");
+        setTimeout(() => {
+          el.style.display = "none";
+        }, afterMs);
+      }
+
+      function showToast(message, type = "success") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+
+        let icon = "ti-circle-check-filled";
+        if (type === "info") icon = "ti-info-circle-filled";
+        if (type === "warning") icon = "ti-alert-triangle-filled";
+
+        toast.innerHTML = `<i class="ti ${icon}"></i><span>${message}</span>`;
+        container.appendChild(toast);
+
+        setTimeout(() => toast.classList.add("show"), 10);
+        setTimeout(() => {
+          toast.classList.remove("show");
+          setTimeout(() => toast.remove(), 400);
+        }, 2600);
+      }
+
+      function toggleEdit() {
+        editing = !editing;
+
+        const btn = document.getElementById("en-btn");
+        const txt = document.getElementById("en-txt");
+        const icon = document.getElementById("en-icon");
+
+        if (editing) {
+          btn.classList.add("open");
+          txt.textContent = "Disable Edit";
+          icon.className = "ti ti-lock-open";
+          inputs.forEach((el) => (el.disabled = false));
+        } else {
+          btn.classList.remove("open");
+          txt.textContent = "Enable Edit";
+          icon.className = "ti ti-lock";
+          inputs.forEach((el) => (el.disabled = true));
+        }
+      }
+
+      function saveAndUpload() {
+        editing = false;
+
+        const btn = document.getElementById("en-btn");
+        const txt = document.getElementById("en-txt");
+        const icon = document.getElementById("en-icon");
+
+        btn.classList.remove("open");
+        txt.textContent = "Enable Edit";
+        icon.className = "ti ti-lock";
+        inputs.forEach((el) => (el.disabled = true));
+
+        const uploadBtn = document.getElementById("upload-btn");
+        uploadBtn.disabled = true;
+        uploadBtn.innerHTML = `<i class="ti ti-loader-2" style="animation:spin 1s linear infinite;"></i> Uploading...`;
+
+        showToast("Values applied successfully.");
+
+        setTimeout(() => {
+          uploadBtn.innerHTML = `<i class="ti ti-circle-check"></i> Uploaded Successfully`;
+          showToast("Parameters uploaded and locked.", "info");
+
+          setTimeout(() => {
+            uploadBtn.disabled = false;
+            uploadBtn.innerHTML = `<i class="ti ti-upload"></i> Upload Parameters To Drive`;
+          }, 1800);
+        }, 2200);
+      }
+
+      function resetDefaults() {
+        if (!editing) {
+          showToast("Please enable editing first.", "warning");
+          return;
+        }
+
+        document.getElementById("f-voltage").value = 400;
+        document.getElementById("f-current").value = 5.2;
+        document.getElementById("f-freq").value = 50;
+
+        ["f-rs", "f-rr", "f-imag"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.value = "";
+          el.classList.remove("auto-filled");
+        });
+
+        showToast("Default parameters restored.", "info");
+      }
+
+      const steps = [
+        "Checking motor connection...",
+        "Measuring DC bus voltage...",
+        "Injecting stator pulse...",
+        "Calculating stator resistance...",
+        "Rotor flux estimation...",
+        "Current loop optimization...",
+        "Finalizing calibration...",
+      ];
+
+      function startTune() {
+        if (tuning) return;
+        tuning = true;
+
+        const btn = document.getElementById("tune-btn");
+        const pb = document.getElementById("pb-block");
+        const fill = document.getElementById("pb-fill");
+        const pct = document.getElementById("pb-pct");
+        const stepTxt = document.getElementById("pb-step");
+        const log = document.getElementById("tlog");
+
+        btn.disabled = true;
+        btn.innerHTML = `<i class="ti ti-loader-2" style="animation:spin 1s linear infinite;"></i> Running...`;
+
+        showVisible(pb);
+        showVisible(log);
+        log.innerHTML = "";
+
+        let i = 0;
+
+        function next() {
+          if (i >= steps.length) {
+            finishTune();
+            return;
+          }
+
+          const progress = Math.round(((i + 1) / steps.length) * 100);
+          fill.style.width = progress + "%";
+          pct.textContent = progress + "%";
+          stepTxt.textContent = steps[i];
+
+          log.innerHTML += `<p>[INFO] ${steps[i]}</p>`;
+
+          const lines = log.querySelectorAll("p");
+          if (lines.length > 8) lines[0].remove();
+          log.scrollTop = log.scrollHeight;
+
+          i++;
+          setTimeout(next, 800);
+        }
+
+        next();
+      }
+
+      function finishTune() {
+        pendingTuneRes = {
+          rs: (1.4 + Math.random()).toFixed(3),
+          rr: (1.2 + Math.random()).toFixed(3),
+          imag: (1 + Math.random()).toFixed(2),
+        };
+
+        const grid = document.getElementById("rgrid");
+        grid.innerHTML = `
+          ${resultCard("Stator Resistance", pendingTuneRes.rs, "Ω")}
+          ${resultCard("Rotor Resistance", pendingTuneRes.rr, "Ω")}
+          ${resultCard("Magnetizing Current", pendingTuneRes.imag, "A")}
+        `;
+
+        const resultsSection = document.getElementById("results-section");
+        showVisible(resultsSection);
+        document.getElementById("accept-notice").classList.add("visible");
+
+        const btn = document.getElementById("tune-btn");
+        btn.disabled = false;
+        btn.innerHTML = `<i class="ti ti-rotate-dot"></i> Run Again`;
+
+        tuning = false;
+        showToast("Auto tune completed successfully.");
+      }
+
+      function closeAutoTuneSmooth() {
+        const results = document.getElementById("results-section");
+        const progress = document.getElementById("pb-block");
+        const log = document.getElementById("tlog");
+
+        hideVisible(results);
+        hideVisible(progress);
+        hideVisible(log);
+
+        setTimeout(() => {
+          document.getElementById("pb-fill").style.width = "0%";
+          document.getElementById("pb-pct").textContent = "0%";
+          document.getElementById("pb-step").textContent = "Initializing...";
+          document.getElementById("tlog").innerHTML = "";
+
+          const tuneBtn = document.getElementById("tune-btn");
+          tuneBtn.innerHTML = `<i class="ti ti-player-play"></i> Start Auto Tune`;
+        }, 450);
+      }
+
+      function acceptTuneValues() {
+        if (!pendingTuneRes) return;
+
+        document.getElementById("f-rs").value = pendingTuneRes.rs;
+        document.getElementById("f-rr").value = pendingTuneRes.rr;
+        document.getElementById("f-imag").value = pendingTuneRes.imag;
+
+        ["f-rs", "f-rr", "f-imag"].forEach((id) =>
+          document.getElementById(id).classList.add("auto-filled"),
+        );
+
+        showToast("Identified values applied successfully.");
+        pendingTuneRes = null;
+        closeAutoTuneSmooth();
+      }
+
+      function rejectTuneValues() {
+        pendingTuneRes = null;
+        showToast("Auto tune results discarded.", "warning");
+        closeAutoTuneSmooth();
+      }
+
+      function resultCard(title, value, unit) {
+        return `
+          <div class="result-card">
+            <div class="result-label">${title}</div>
+            <div class="result-value">${value}</div>
+            <div class="result-unit">${unit}</div>
+          </div>`;
+      }
+
+      function exportProfile() {
+        const profile = {
+          voltage: document.getElementById("f-voltage").value,
+          current: document.getElementById("f-current").value,
+          freq: document.getElementById("f-freq").value,
+          rs: document.getElementById("f-rs").value,
+          rr: document.getElementById("f-rr").value,
+          imag: document.getElementById("f-imag").value,
+        };
+
+        const blob = new Blob([JSON.stringify(profile, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "motor_profile.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Profile exported successfully.");
+      }
+
+      document
+        .getElementById("importFile")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            try {
+              const profile = JSON.parse(e.target.result);
+
+              if (profile.voltage)
+                document.getElementById("f-voltage").value = profile.voltage;
+              if (profile.current)
+                document.getElementById("f-current").value = profile.current;
+              if (profile.freq)
+                document.getElementById("f-freq").value = profile.freq;
+
+              ["rs", "rr", "imag"].forEach((key) => {
+                if (profile[key]) {
+                  const el = document.getElementById(`f-${key}`);
+                  el.value = profile[key];
+                  el.classList.add("auto-filled");
+                }
+              });
+
+              showToast("Profile imported successfully.");
+            } catch {
+              showToast("Invalid JSON profile format.", "warning");
+            }
+          };
+
+          reader.readAsText(file);
+          this.value = "";
+        });
+    </script>
   </body>
 </html>
